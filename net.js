@@ -65,7 +65,9 @@ const NET = (() => {
     if (cfg && cfg.apiKey) {
       const [app, auth, rtdb] = await Promise.all([
         import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-database.js')]);
-      const a = app.initializeApp(cfg);
+      /* öğretim elemanı girişi ayrı bir uygulama adıyla açılır: aynı tarayıcıdaki öğrenci sekmesinin
+         adsız oturumu ile birbirinin yerine geçmez (Firebase oturumu uygulama adına göre saklar) */
+      const a = cred ? app.initializeApp(cfg, 'ogretim') : app.initializeApp(cfg);
       const au = auth.getAuth(a);
       const u = cred ? await auth.signInWithEmailAndPassword(au, cred.email, cred.pass) : await auth.signInAnonymously(au);
       uid = u.user.uid; db = rtdb.getDatabase(a); fb = rtdb;
