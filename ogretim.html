@@ -1,0 +1,101 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vaka quizi · öğretim elemanı</title>
+<style>
+:root{--ink:#17120F;--paper:#F3ECDF;--red:#D42A1E;--yel:#F5C23B;--blue:#1F4E8C;--rec:#FFFDF8}
+*{box-sizing:border-box;margin:0}body{background:var(--paper);color:var(--ink);font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif}
+#app{max-width:640px;margin:0 auto;padding:16px 14px 50px}
+h1{font:800 30px/1.1 "Avenir Next Condensed","Arial Narrow",sans-serif;margin-bottom:10px}
+.k{font:700 13px Menlo,monospace;letter-spacing:.05em}
+label{display:block;font:700 13px Menlo,monospace;margin-top:12px}
+input{width:100%;font:600 19px "Avenir Next",Arial,sans-serif;padding:11px;border:4px solid var(--ink);background:var(--rec);border-radius:0;margin-top:5px}
+.btn{display:block;width:100%;margin-top:14px;font:800 20px "Avenir Next Condensed","Arial Narrow",sans-serif;padding:14px;border:4px solid var(--ink);background:var(--ink);color:var(--paper)}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1;font:800 18px "Avenir Next Condensed","Arial Narrow",sans-serif;padding:10px;border:4px solid var(--ink);background:var(--rec);color:var(--ink)}.tabs .on{background:var(--ink);color:var(--paper)}.tabs button[disabled]{opacity:.5}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:3px solid var(--ink);background:var(--rec);padding:11px 8px;font:600 16px "Avenir Next",Arial,sans-serif;color:var(--ink)}
+.row .rk{font:800 20px "Avenir Next Condensed";width:34px}.row .nm{flex:1}.row .nm small{display:block;font:600 12px Menlo,monospace}.row .pt{font:700 16px Menlo,monospace}
+.box{border:4px solid var(--ink);background:var(--rec);padding:12px;margin-top:12px;font-size:15px;line-height:1.35}
+.box b{font-weight:800}.x{text-decoration:line-through}
+.d{display:flex;justify-content:space-between;gap:8px;font:600 14px/1.8 Menlo,monospace;border-bottom:1px dashed var(--ink)}
+.bar{display:flex;align-items:center;gap:8px;font:600 13px Menlo,monospace;margin-top:4px}.bar i{display:block;height:14px;background:var(--ink)}.bar.ok i{background:var(--blue)}
+.tag{display:inline-block;font:700 12px Menlo,monospace;padding:2px 8px;background:var(--ink);color:var(--paper)}.tag.r{background:var(--red)}.tag.y{background:var(--yel);color:var(--ink)}
+.err{color:var(--red);font-weight:700;margin-top:10px}
+</style></head><body><div id="app"></div>
+<script src="config.js"></script><script src="net.js"></script>
+<script>
+/* Öğretim elemanının telefonu: yetkili sonuç ve soru analizi ekranı.
+   Bu sayfada veri ya da cevap anahtarı yoktur; her şey veritabanındaki rapordan okunur.
+   Raporu yalnızca yönetici hesabı okuyabilir (Firebase kuralları). Bu hesap oyuncu değildir. */
+'use strict';
+const app = document.getElementById('app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LET = ['A', 'B', 'C', 'D'], D = { D: 'doğru', Y: 'yanlış', B: 'boş', A: 'ayrıldı' };
+const T = { pin: null, st: null, rep: null, live: null, tab: 'ogr', open: null, err: '', ask: false };
+const local = !(window.QUIZ_FIREBASE && window.QUIZ_FIREBASE.apiKey);
+function vLogin() {
+  const pin = new URLSearchParams(location.search).get('pin') || localStorage.getItem('jq-tpin') || '';
+  app.innerHTML = `<h1>Öğretim elemanı girişi</h1><div class="k">${local ? 'YEREL PROVA MODU · giriş gerekmez' : 'Bu ekran yalnızca yönetici hesabıyla açılır'}</div>
+  <label>KATILIM KODU<input id="pin" inputmode="numeric" maxlength="4" value="${esc(pin)}"></label>
+  ${local ? '' : '<label>E-POSTA<input id="em" type="email" autocomplete="username"></label><label>PAROLA<input id="pw" type="password" autocomplete="current-password"></label>'}
+  <div class="err">${esc(T.err)}</div><button class="btn" id="go">Giriş</button>`;
+  document.getElementById('go').onclick = async () => {
+    const pin = document.getElementById('pin').value.trim();
+    try {
+      await NET.init(local ? null : { email: document.getElementById('em').value.trim(), pass: document.getElementById('pw').value });
+      if (!(await NET.gameExists(pin))) throw new Error('Bu kodla açık bir quiz yok.');
+      T.pin = pin; localStorage.setItem('jq-tpin', pin);
+      NET.onState(pin, st => { T.st = st; render(); });
+      NET.onRep(pin, rep => { T.rep = rep; render(); });
+      NET.onLive(pin, v => { T.live = v; render(); });
+    } catch (e) { T.err = /quiz yok/.test(e.message) ? e.message : 'Giriş yapılamadı. E-posta, parola ve yetkiyi denetleyin.'; vLogin(); }
+  };
+}
+const arr = o => Object.values(o || {});
+function render() {
+  const st = T.st, rep = T.rep; if (!T.pin) return;
+  const closed = st && (st.phase === 'end' || st.final);
+  let h = `<div class="k">PIN ${esc(T.pin)} · ${rep ? rep.n : 0} öğrenci · ${st && st.final ? 'KESİN SONUÇ' : 'GEÇİCİ SONUÇ'}</div><h1>Sonuçlar</h1>`;
+  const lv = T.live;
+  h += `<div class="box" id="live"><b>Canlı</b> · bağlı öğrenci: ${lv ? lv.n : 0}${lv && lv.ph === 'question' ? ` · bu soruda yanıt: ${lv.a} · ayrılan: ${lv.l}` : lv && lv.ph === 'question' ? '' : ' · açık soru yok'}</div>`;
+  if (!rep) return void (app.innerHTML = h + '<div class="box">Henüz kapanmış bir soru yok.</div>');
+  const stats = arr(rep.stats), list = arr(rep.list), cx = stats.filter(s => s.x), pend = arr(rep.pend);
+  if (pend.length && !(st && st.lock)) h += `<div class="box" id="pend"><b>Aynı numarayla ikinci cihaz (${pend.length})</b>${pend.map(x => { const own = list.find(r => r.no === x.no); return `<div style="margin-top:8px">${esc(x.name)} · ${esc(x.no)}<br><span class="k">Bu numaranın kayıtlı sahibi: ${esc(x.ownName || (own ? own.name : '?'))}</span><button class="btn" data-link="${esc(x.id)}">Aynı öğrenci: bu cihazı bağla</button><button class="btn" data-drop="${esc(x.id)}" style="background:var(--rec);color:var(--ink)">Bu cihaz yanlış numara yazdı: kaydını sil</button><button class="btn" data-drop="${esc(x.own)}" data-own="1" style="background:var(--rec);color:var(--ink)">Kayıtlı cihaz yanlış numara yazdı: onu sil, bu cihaz sahibi olsun</button></div>`; }).join('')}</div>`;
+  /* kesinleştirme: önce kontrol ekranı, sonra onay. İşlemi sunucu ekranı uygular. */
+  if (T.ask) h += `<div class="box" id="ctl"><b>Sonuçlar kesinleştirilsin mi?</b><br>Geçerli katılımcı: ${rep.nValid} · azami puan: ${rep.max} · ortalama: ${String(Math.round(rep.avg * 10) / 10).replace('.', ',')}<br>İptal edilen soru: ${cx.length ? cx.map(s => esc(s.lab + ' (' + s.r + ')')).join(', ') : 'yok'}<br>Kesinleşince fişler “KESİN SONUÇ” olur ve soru iptali kapanır.<button class="btn" id="fin2">Evet, kesinleştir</button><button class="btn" id="fin0" style="background:var(--rec);color:var(--ink)">Vazgeç</button></div>`;
+  else h += `<div class="tabs"><button id="fin" ${(st && st.final) || !st || !['lobby', 'end', 'pyr'].includes(st.phase) ? 'disabled' : ''}>${st && st.final ? '✓ Kesinleştirildi' : 'Sonuçları kesinleştir'}</button><button id="csv">CSV'yi indir${st && st.final ? '' : ' (kesinleşmemiş)'}</button></div>`;
+  h += `<div class="tabs">${[['ogr', 'Öğrenciler'], ['sor', 'Sorular'], ['cum', 'Cümleler']].map(([k, t]) => `<button data-t="${k}" class="${T.tab === k ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+  if (T.tab === 'sor') {
+    h += stats.map(s => { const o = arr(s.o), dist = arr(s.dist), tot = Math.max(1, s.ok + s.no), wrong = dist.map((n, i) => i === s.c ? -1 : n), top = wrong.indexOf(Math.max(...wrong));
+      return `<div class="box"><div class="k">${esc(s.lab)} ${s.x ? `<span class="tag r">İPTAL · ${esc(s.r)}</span>` : ''}</div><b class="${s.x ? 'x' : ''}">${esc(s.q)}</b>
+      <div class="k" style="margin-top:6px">${s.ok} doğru · ${s.no} yanlış · ${s.blank} boş · ${s.left} ayrıldı</div>
+      ${o.map((t, i) => `<div class="bar ${i === s.c ? 'ok' : ''}"><span style="width:22px">${s.tf ? (i ? 'Y' : 'D') : LET[i]}</span><i style="width:${Math.round((dist[i] || 0) / tot * 55)}%"></i>${dist[i] || 0} · ${esc(t.length > 46 ? t.slice(0, 46) + '…' : t)}</div>`).join('')}
+      ${s.no ? `<div style="margin-top:8px"><span class="tag y">En çok seçilen çeldirici</span> ${esc(o[top])} (${wrong[top]})</div>` : ''}
+      <div style="margin-top:8px"><span class="tag">Doğru</span> ${esc(o[s.c])}. ${esc(s.n)}</div></div>`; }).join('');
+  } else if (T.tab === 'cum') {
+    const sh = (T.live && T.live.sh) || {}, ws = list.filter(r => r.txt);
+    h += ws.length ? ws.map(r => `<div class="box"><div class="k">${esc(r.name)} · ${esc(r.no)}</div>${esc(r.txt)}<button class="btn" data-show="${esc(r.no)}" data-on="${sh[r.no] ? 0 : 1}" style="${sh[r.no] ? 'background:var(--yel);color:var(--ink)' : ''}">${sh[r.no] ? 'Perdeden kaldır' : 'Perdeye al (adsız)'}</button></div>`).join('') : '<div class="box">Henüz gönderilmiş cümle yok.</div>';
+  } else if (!closed) {
+    h += `<div class="box">Kişi bazında liste oturum kapanınca açılır (sunucu ekranında “Kapanış ekranı”).<br><b>${rep.nValid}</b> geçerli katılımcı · azami puan <b>${rep.max}</b></div>`;
+  } else {
+    /* doğruluk puanına göre azalan; hız etkilemez; eşit puanlılar aynı sırayı alır */
+    list.sort((a, b) => b.won - a.won || String(a.no).localeCompare(String(b.no)));
+    h += `<div class="k">D doğru · Y yanlış · B boş · A ayrıldı (yanlış sayıldı)</div><div class="k">Azami puan ${rep.max} · ortalama ${String(Math.round(rep.avg * 10) / 10).replace('.', ',')} · geçerli katılımcı ${rep.nValid}</div>`;
+    h += list.map((r, i) => { const rank = 1 + list.filter(x => x.won > r.won).length, tie = list.filter(x => x.won === r.won).length > 1;
+      let det = '';
+      if (T.open === r.no) det = `<div class="box" style="margin-top:0">${stats.map(s => { const x = (r.rows || {})[s.k] || { a: -1, d: 'B', p: 0, m: 0 }, o = arr(s.o);
+        return `<div class="d ${x.x ? 'x' : ''}"><span>${esc(s.lab)} · ${x.a >= 0 ? esc(s.tf ? o[x.a] : LET[x.a]) : '—'} · ${x.x ? 'iptal edildi' : D[x.d]}${x.ls ? ' (' + x.ls + ' sn)' : ''}</span><span>${x.x ? '—' : x.p + ' / ' + x.m}</span></div>`; }).join('')}
+        <div class="d"><span>Oylar</span><span>${r.v1 >= 0 ? LET[r.v1] : '—'} → ${r.v2 >= 0 ? LET[r.v2] : '—'}</span></div>${r.txt ? `<div style="margin-top:8px">${esc(r.txt)}</div>` : ''}</div>`;
+      return `<button class="row" data-no="${esc(r.no)}"><span class="rk">${rank}.</span><span class="nm">${esc(r.name)}<small>${esc(r.no)}${tie ? ' · eşit puan' : ''}<br>D ${(r.cnt || {}).D || 0} · Y ${(r.cnt || {}).Y || 0} · B ${(r.cnt || {}).B || 0} · A ${(r.cnt || {}).A || 0}</small></span><span class="pt">${r.won} / ${r.max}</span></button>${det}`; }).join('');
+  }
+  app.innerHTML = h;
+  const $ = id => document.getElementById(id);
+  if ($('fin')) $('fin').onclick = () => { T.ask = true; render(); };
+  if ($('fin0')) $('fin0').onclick = () => { T.ask = false; render(); };
+  if ($('fin2')) $('fin2').onclick = () => { T.ask = false; NET.sendCmd(T.pin, { a: 'final' }); render(); };
+  if ($('csv')) $('csv').onclick = () => { window.__csv = rep.csv || ''; const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + (rep.csv || '')], { type: 'text/csv;charset=utf-8' })); a.download = `JCPenney_quiz_${T.pin}_${rep.final ? 'KESIN' : 'KESINLESMEMIS'}.csv`; a.click(); };
+  app.querySelectorAll('[data-link]').forEach(b => b.onclick = () => NET.sendCmd(T.pin, { a: 'link', dev: b.dataset.link }));
+  app.querySelectorAll('[data-drop]').forEach(b => b.onclick = () => NET.sendCmd(T.pin, { a: 'drop', dev: b.dataset.drop }));
+  app.querySelectorAll('[data-show]').forEach(b => b.onclick = () => NET.sendCmd(T.pin, { a: 'show', no: b.dataset.show, on: +b.dataset.on }));
+  app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { T.tab = b.dataset.t; render(); });
+  app.querySelectorAll('[data-no]').forEach(b => b.onclick = () => { T.open = T.open === b.dataset.no ? null : b.dataset.no; render(); });
+}
+vLogin();
+</script></body></html>
