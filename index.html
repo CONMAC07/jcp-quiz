@@ -31,11 +31,18 @@ textarea{height:150px;font-size:17px}
 .rec .r{display:flex;justify-content:space-between;gap:8px}.rec .x{text-decoration:line-through}
 .rec .sum{border-top:3px dashed var(--ink);margin-top:8px;padding-top:8px;font-size:18px;font-weight:700}
 .err{color:var(--red);font-weight:700;margin-top:10px}
+/* Renk temaları: perdedeki T tuşu seçer; telefon oturumun temasını izler */
+:root[data-tema="sunum"]{--ink:#18364B;--paper:#F4F7F8;--red:#B8322A;--yel:#F2C14E;--blue:#087E83;--kraft:#8A9BA8;--rec:#FFFFFF}
+:root[data-tema="kontrast"]{--ink:#000000;--paper:#FFFFFF;--red:#A3140C;--yel:#FFD54A;--blue:#004A99;--kraft:#666666;--rec:#FFFFFF}
+:root[data-tema="kurumsal"]{--ink:#0B3D91;--paper:#EEF3FA;--red:#B8322A;--yel:#FFD166;--blue:#1F62B5;--kraft:#8FA3BF;--rec:#FFFFFF}
+:root[data-tema="zumrut"]{--ink:#0F4C3A;--paper:#F1F7F4;--red:#B8322A;--yel:#F2C14E;--blue:#0B7C72;--kraft:#8AA79B;--rec:#FFFFFF}
 </style></head><body><div id="app"></div>
 <script src="config.js"></script><script src="net.js"></script>
 <script>
 'use strict';
 const app = document.getElementById('app');
+const temaKur = ad => { if (ad) { document.documentElement.setAttribute('data-tema', ad); try { localStorage.setItem('jq-tel-tema', ad); } catch (e) { /* önemsiz */ } } };
+temaKur((() => { try { return localStorage.getItem('jq-tel-tema'); } catch (e) { return null; } })() || 'sunum');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LET = ['A', 'B', 'C', 'D'];
 const P = { loaded: false, defer: null, pin: null, st: null, me: {}, sel: {}, pending: {}, failed: {}, leftLocal: {}, auto: {}, draft: '', unsub: [], tick: null, err: '' };
@@ -112,7 +119,7 @@ function attach(pin) {
   P.unsub.forEach(f => f && f());
   /* önceki oturumun seçimleri yeni oturuma taşınmaz */
   Object.assign(P, { pin, st: null, me: {}, sel: {}, pending: {}, failed: {}, leftLocal: {}, auto: {}, draft: '', defer: null, loaded: false, unsub: [] });
-  P.unsub.push(NET.onState(pin, st => { if (st) st.o = Object.values(st.o || {}); P.st = st; checkLeft(); render(); kendiliginden(); }));
+  P.unsub.push(NET.onState(pin, st => { if (st) st.o = Object.values(st.o || {}); P.st = st; if (st) temaKur(st.tema); checkLeft(); render(); kendiliginden(); }));
   P.unsub.push(NET.onMine(pin, me => {
     /* bu kodla kaydı olmayan telefon (eski oturum) katılım ekranına döner */
     if (!me.me) { localStorage.removeItem(SK()); localStorage.removeItem(HK()); P.unsub.forEach(f => f && f()); P.unsub = []; Object.assign(P, { pin: null, st: null, me: {}, sel: {}, pending: {}, failed: {}, leftLocal: {}, draft: '', defer: null, loaded: false }); return vJoin(); }
