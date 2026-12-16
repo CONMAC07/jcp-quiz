@@ -38,7 +38,7 @@ textarea{height:150px;font-size:17px}
 const app = document.getElementById('app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LET = ['A', 'B', 'C', 'D'];
-const P = { loaded: false, defer: null, pin: null, st: null, me: {}, sel: {}, pending: {}, failed: {}, leftLocal: {}, draft: '', unsub: [], tick: null, err: '' };
+const P = { loaded: false, defer: null, pin: null, st: null, me: {}, sel: {}, pending: {}, failed: {}, leftLocal: {}, auto: {}, draft: '', unsub: [], tick: null, err: '' };
 const SK = () => 'jq-me:' + NET.uid, HK = () => 'jq-hid:' + NET.uid;
 const scored = st => st.type === 'mc' || st.type === 'tf';
 const saved = qk => (P.me.ans || {})[qk] || (P.me.txt || {})[qk] || null;
@@ -74,7 +74,7 @@ function checkLeft() {
   if (away > TOL) mark(qk, away);
 }
 /* yanıt süresi dolduktan sonraki bekleme ayrılma sayılmaz */
-function leftEnd(st, now) { return st.paused ? now : Math.min(now, st.end || now); }
+function leftEnd(st, now) { return st.kap ? Math.min(now, st.kap) : st.paused ? now : Math.min(now, st.end || now); }
 /* [start, end] aralığında, durdurmalar düşüldükten sonra kalan süre */
 function awayIn(start, end, pz) { let a = Math.max(0, end - start); Object.values(pz || {}).forEach(p => { a -= Math.max(0, Math.min(p.t, end) - Math.max(p.f, start)); }); return a; }
 /* soru sırasında ekranın kendiliğinden kararmasını önler (kararma da ayrılma sayılır) */
@@ -109,12 +109,14 @@ function vJoin() {
   };
 }
 function attach(pin) {
-  P.pin = pin; P.unsub.forEach(f => f && f()); P.unsub = [];
-  P.unsub.push(NET.onState(pin, st => { if (st) st.o = Object.values(st.o || {}); P.st = st; checkLeft(); render(); }));
+  P.unsub.forEach(f => f && f());
+  /* önceki oturumun seçimleri yeni oturuma taşınmaz */
+  Object.assign(P, { pin, st: null, me: {}, sel: {}, pending: {}, failed: {}, leftLocal: {}, auto: {}, draft: '', defer: null, loaded: false, unsub: [] });
+  P.unsub.push(NET.onState(pin, st => { if (st) st.o = Object.values(st.o || {}); P.st = st; checkLeft(); render(); kendiliginden(); }));
   P.unsub.push(NET.onMine(pin, me => {
     /* bu kodla kaydı olmayan telefon (eski oturum) katılım ekranına döner */
     if (!me.me) { localStorage.removeItem(SK()); localStorage.removeItem(HK()); P.unsub.forEach(f => f && f()); P.unsub = []; Object.assign(P, { pin: null, st: null, me: {}, sel: {}, pending: {}, failed: {}, leftLocal: {}, draft: '', defer: null, loaded: false }); return vJoin(); }
-    P.me = me; P.loaded = true; checkLeft(); render(); }));
+    P.me = me; P.loaded = true; checkLeft(); render(); kendiliginden(); }));
   wake();
 }
 
@@ -130,7 +132,17 @@ async function send(qk, kind, val) {
   delete P.pending[qk];
   /* gönderim sırasında sayfadan ayrılmış ve yanıt kaydedilmemişse ayrılma şimdi değerlendirilir */
   if (P.defer) { const h = P.defer; P.defer = null; if (!saved(qk)) { localStorage.setItem(HK(), JSON.stringify(h)); checkLeft(); } }
-  render();
+  render(); kendiliginden();
+}
+
+/* Süre dolduğunda (perde "kap" yazınca) seçili ama gönderilmemiş şık kendiliğinden gönderilir.
+   Sayfadan 3 saniyeden uzun ayrılmış öğrencinin seçimi gönderilmez; ayrılma kuralı geçerlidir. */
+function kendiliginden() {
+  const st = P.st; if (!P.loaded || !st || st.phase !== 'question' || !st.kap || !scored(st)) return;
+  const qk = st.qk, s = P.sel[qk]; if (s == null || P.auto[qk] || P.pending[qk] != null || saved(qk) || isLeft(qk)) return;
+  const h = readHid();
+  if (h && h.pin === P.pin && awayIn(Math.max(h.at, st.open || 0), leftEnd(st, NET.now()), st.pz) > TOL) return;
+  P.auto[qk] = 1; send(qk, 'ans', { a: s });
 }
 
 /* ---------- ekranlar ---------- */
@@ -182,22 +194,22 @@ function render() {
     return void (app.innerHTML = top(no) + `<div class="k">${esc(st.lab || 'Soru ' + no)}</div><div class="q">${esc(st.q)}</div>` + m + body + (st.rev && st.rev.n ? `<div class="msg" style="font-size:15px">${esc(st.rev.n)}</div>` : '') + receipt());
   }
   /* soru açık ya da kapanıyor */
-  let body, foot; const over = st.phase === 'closing' || (!st.paused && NET.now() > st.end);
+  let body, foot; const over = st.phase === 'closing' || !!st.kap || (!st.paused && NET.now() > st.end);
   if (left && scored(st)) { body = ''; foot = `<div class="msg no"><b>Sayfadan ayrıldınız</b>Soru açıkken sayfadan ayrıldığınız için bu soru yanlış sayıldı.</div>`; }
-  else if (pend != null) { body = st.type === 'text' ? `<div class="msg">${esc(pend)}</div>` : options(st, pend, true, -1); foot = over ? `<div class="msg no" id="late"><b>Süre doldu</b>Yanıtınız henüz sunucuya ulaşmadı. Bağlantı dönmeden soru kapandıysa yanıtınız kaydedilmeyecek.</div>` : `<div class="msg" id="sending"><b>Gönderiliyor…</b>Henüz kaydedilmedi. Sayfadan ayrılmayın.</div>`; }
+  else if (pend != null) { body = st.type === 'text' ? `<div class="msg">${esc(pend)}</div>` : options(st, pend, true, -1); foot = over && st.phase !== 'closing' ? `<div class="msg" id="sending"><b>Süre doldu</b>Seçiminiz kaydediliyor. Sayfadan ayrılmayın.</div>` : over ? `<div class="msg no" id="late"><b>Süre doldu</b>Yanıtınız henüz sunucuya ulaşmadı. Bağlantı dönmeden soru kapandıysa yanıtınız kaydedilmeyecek.</div>` : `<div class="msg" id="sending"><b>Gönderiliyor…</b>Henüz kaydedilmedi. Sayfadan ayrılmayın.</div>`; }
   else if (rec) { body = st.type === 'text' ? `<div class="msg">${esc(rec.v)}</div>` : options(st, rec.a, true, -1); foot = `<div class="msg" id="saved"><b>Yanıt kaydedildi.</b>Bu yanıt kesindir.</div>`; }
-  else if (over) { body = st.type === 'text' ? '' : options(st, -1, true, -1); foot = P.failed[qk] ? `<div class="msg no" id="notsaved"><b>Yanıtınız kaydedilmedi</b>Yanıtınız sunucuya ulaşmadan soru kapandı.</div>` : `<div class="msg"><b>Süre doldu</b>Kayıtlı yanıtınız yok.</div>`; }
+  else if (over) { body = st.type === 'text' ? '' : options(st, P.sel[qk] == null ? -1 : P.sel[qk], true, -1); foot = P.sel[qk] != null && st.phase !== 'closing' && !P.failed[qk] ? `<div class="msg"><b>Süre doldu</b>Seçiminiz kaydediliyor…</div>` : P.failed[qk] ? `<div class="msg no" id="notsaved"><b>Yanıtınız kaydedilmedi</b>Yanıtınız sunucuya ulaşmadan soru kapandı.</div>` : `<div class="msg"><b>Süre doldu</b>Kayıtlı yanıtınız yok.</div>`; }
   else if (st.paused) { body = st.type === 'text' ? '' : options(st, P.sel[qk] == null ? -1 : P.sel[qk], true, -1); foot = `<div class="msg"><b>Durduruldu</b>Bekleyin; öğretim elemanı devam ettirecek.</div>`; }
   else if (st.type === 'text') {
     body = `<textarea id="txt" maxlength="280" placeholder="Kurula önerim: …">${esc(P.draft)}</textarea><div class="k" id="cc" style="text-align:right">${P.draft.length} / 280</div>`;
     foot = `<button class="btn" id="send" ${P.draft.trim() ? '' : 'disabled'}>Cümleyi gönder</button>`;
   } else {
     const s = P.sel[qk]; body = options(st, s == null ? -1 : s, false, -1);
-    foot = `<button class="btn" id="send" ${s == null ? 'disabled' : ''}>Yanıtı gönder</button><div class="k" style="margin-top:10px">${P.failed[qk] ? 'YANITINIZ KAYDEDİLMEDİ. Yeniden gönderin.' : 'Göndermeden önce seçiminizi değiştirebilirsiniz.'}</div>`;
+    foot = `<button class="btn" id="send" ${s == null ? 'disabled' : ''}>Yanıtı gönder</button><div class="k" style="margin-top:10px">${P.failed[qk] ? 'YANITINIZ KAYDEDİLMEDİ. Yeniden gönderin.' : 'Seçiminizi göndermeden önce değiştirebilirsiniz. Göndermezseniz süre dolunca seçili şık kaydedilir.'}</div>`;
   }
   app.innerHTML = head + body + foot;
   const tm = document.getElementById('tm'), draw = () => {
-    const l = st.paused ? st.rem : Math.max(0, st.end - NET.now());
+    const l = st.kap ? 0 : st.paused ? st.rem : Math.max(0, st.end - NET.now());
     tm.textContent = st.paused ? 'DURDU' : Math.ceil(l / 1000); tm.className = 'tm' + (st.paused ? ' pause' : l <= 5000 ? ' low' : '');
     if (!st.paused && l <= 0 && !over && !rec) render();   /* süre doldu: ekran bir kez yenilenir */
   };
