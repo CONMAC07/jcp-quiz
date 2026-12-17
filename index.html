@@ -36,7 +36,8 @@ textarea{height:150px;font-size:17px}
 :root[data-tema="kontrast"]{--ink:#000000;--paper:#FFFFFF;--red:#A3140C;--yel:#FFD54A;--blue:#004A99;--kraft:#666666;--rec:#FFFFFF}
 :root[data-tema="kurumsal"]{--ink:#0B3D91;--paper:#EEF3FA;--red:#B8322A;--yel:#FFD166;--blue:#1F62B5;--kraft:#8FA3BF;--rec:#FFFFFF}
 :root[data-tema="zumrut"]{--ink:#0F4C3A;--paper:#F1F7F4;--red:#B8322A;--yel:#F2C14E;--blue:#0B7C72;--kraft:#8AA79B;--rec:#FFFFFF}
-</style></head><body><div id="app"></div>
+#odak{display:none;position:fixed;inset:0;z-index:9;background:var(--red);color:#fff;padding:24px;flex-direction:column;justify-content:center;text-align:center;font-size:19px;line-height:1.4}#odak b{font:800 32px/1.1 "Avenir Next Condensed","Arial Narrow",sans-serif;margin-bottom:12px}
+</style></head><body><div id="app"></div><div id="odak"></div>
 <script src="config.js"></script><script src="net.js"></script>
 <script>
 'use strict';
@@ -57,13 +58,37 @@ const isLeft = qk => !!(P.me.left || {})[qk] || !!P.leftLocal[qk];
 const TOL = 3000;
 const readHid = () => { try { return JSON.parse(localStorage.getItem(HK()) || 'null'); } catch (e) { return null; } };
 /* Ayrılma kaydı, başladığı soruya bağlıdır (qk). */
+/* Bölünmüş ekranda ya da yüzen pencerede sayfa görünür kalır ama başka pencereye dokununca odağı yitirir.
+   Odak kaybı ayrılma gibi ölçülür; uyarı hemen çıkar, tolerans daha uzundur (bildirim paneli gibi kısa durumlar için).
+   Dönüş işareti: sayfaya dokunmak ya da odağın geri gelmesi. */
+const TOLB = 5000, TOLB_ONCE = 8000;      /* soru açıkken başlayan · soru açılmadan önce başlamış odak kaybı */
+let blurred = false;
+const tol = (h, acilis) => !h.b ? TOL : h.at < (acilis || 0) ? TOLB_ONCE : TOLB;
+const acikSoru = () => { const st = P.st; return !!(P.pin && P.loaded && st && st.phase === 'question' && !st.kap && scored(st) && !saved(st.qk) && !isLeft(st.qk)); };
+/* Android'de pencere ekranın belirgin biçimde küçüğüyse bölünmüş ekrandır: ceza yok, tam ekrana dönene kadar soru örtülür */
+function bolunmus() { const e = document.documentElement; return /Android/i.test(navigator.userAgent) && screen.height > 0 && (e.clientHeight / screen.height < .6 || e.clientWidth / screen.width < .7); }
+function odak() {
+  const el = document.getElementById('odak'), a = acikSoru(), b = a && bolunmus(), f = a && blurred;
+  el.style.display = b || f ? 'flex' : 'none';
+  el.innerHTML = b ? '<b>Bölünmüş ekran açık</b>Soruyu yanıtlamak için diğer pencereyi kapatın ve bu sayfayı tam ekrana getirin. Süre işliyor.'
+    : f ? '<b>Hemen buraya dokunun</b>Başka bir pencere etkin. 5 saniye içinde dönmezseniz bu soru yanlış sayılır.' : '';
+}
+function donus() { if (!blurred || document.hidden) return; blurred = false; checkLeft(); render(); }
+addEventListener('blur', () => {
+  if (!P.pin || blurred) return; blurred = true;
+  if (!readHid()) { const st = P.st; localStorage.setItem(HK(), JSON.stringify({ pin: P.pin, at: NET.now(), b: 1, qk: st && st.phase === 'question' && scored(st) ? st.qk : '' })); }
+  odak();
+});
+addEventListener('focus', donus);
+document.addEventListener('pointerdown', donus, true);
+addEventListener('resize', odak);
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { if (P.pin && !readHid()) { const st = P.st; localStorage.setItem(HK(), JSON.stringify({ pin: P.pin, at: NET.now(), qk: st && st.phase === 'question' && scored(st) ? st.qk : '' })); } }
-  else { checkLeft(); render(); wake(); }
+  if (document.hidden) { const h0 = readHid(); if (h0 && h0.b) { delete h0.b; localStorage.setItem(HK(), JSON.stringify(h0)); } if (P.pin && !h0) { const st = P.st; localStorage.setItem(HK(), JSON.stringify({ pin: P.pin, at: NET.now(), qk: st && st.phase === 'question' && scored(st) ? st.qk : '' })); } }
+  else { blurred = false; checkLeft(); render(); wake(); }
 });
 function mark(qk, ms) { P.leftLocal[qk] = 1; if (navigator.vibrate) navigator.vibrate([80, 60, 80]); NET.markLeft(P.pin, qk, Math.round(ms / 1000)).catch(e => console.error(e)); }
 function checkLeft() {
-  if (document.hidden || !P.pin || !P.st || !P.loaded) return;      /* kendi kayıtlarım gelmeden karar verilmez */
+  if (document.hidden || blurred || !P.pin || !P.st || !P.loaded) return;      /* kendi kayıtlarım gelmeden karar verilmez */
   const h = readHid(); if (!h) return;
   localStorage.removeItem(HK()); if (h.pin !== P.pin) return;
   const st = P.st, now = NET.now();
@@ -71,14 +96,14 @@ function checkLeft() {
      bittiği anda (soru daha erken kapatıldıysa kapanışta) kesilir. Arada tamamen kaçırılan sorular "boş" kalır. */
   if (h.qk && (h.qk !== st.qk || st.phase !== 'question')) {
     const hq = (st.hist || {})[h.qk];
-    if (hq && !saved(h.qk) && !isLeft(h.qk) && P.pending[h.qk] == null) { const a = awayIn(Math.max(h.at, hq.o), hq.e, hq.pz); if (a > TOL) mark(h.qk, a); }
+    if (hq && !saved(h.qk) && !isLeft(h.qk) && P.pending[h.qk] == null) { const a = awayIn(Math.max(h.at, hq.o), hq.e, hq.pz); if (a > tol(h, hq.o)) mark(h.qk, a); }
   }
   if (st.phase !== 'question' || !scored(st)) return;
   const qk = st.qk; if (saved(qk) || isLeft(qk)) return;
   /* yanıt yoldaysa karar ertelenir: muafiyet "gönderdim" demeye değil, sunucunun kaydına bağlıdır */
   if (P.pending[qk] != null) { P.defer = h; return; }
   const away = awayIn(Math.max(h.at, st.open || 0), leftEnd(st, now), Object.values(st.pz || {}).concat(st.paused ? [{ f: st.pAt, t: now }] : []));
-  if (away > TOL) mark(qk, away);
+  if (away > tol(h, st.open)) mark(qk, away);
 }
 /* yanıt süresi dolduktan sonraki bekleme ayrılma sayılmaz */
 function leftEnd(st, now) { return st.kap ? Math.min(now, st.kap) : st.paused ? now : Math.min(now, st.end || now); }
@@ -96,7 +121,7 @@ function vJoin() {
   <label>ADINIZ (yalnızca ilk adınız)<input id="name" maxlength="20" autocomplete="given-name"></label>
   <label>ÖĞRENCİ NUMARANIZ<input id="no" inputmode="numeric" maxlength="12"></label>
   <div class="err">${esc(P.err)}</div><button class="btn" id="go">Katıl</button>
-  <div class="msg" id="kural" style="font-size:15px"><b>Sayfadan ayrılmayın</b>Puanlı bir soru açıkken yanıtınızı göndermeden bu sayfadan <u>3 saniyeden uzun</u> ayrılırsanız (başka uygulama, başka sekme, ekranı kilitleme) o soru kilitlenir ve <u>yanlış sayılır</u>. Yanıtınız kaydedildikten sonra bu kural uygulanmaz.</div>
+  <div class="msg" id="kural" style="font-size:15px"><b>Sayfadan ayrılmayın</b>Puanlı bir soru açıkken yanıtınızı göndermeden bu sayfadan <u>3 saniyeden uzun</u> ayrılırsanız (başka uygulama, başka sekme, ekranı kilitleme) o soru kilitlenir ve <u>yanlış sayılır</u>. Bölünmüş ekran ve yüzen pencere de yasaktır; başka pencereye dokunup <u>5 saniye</u> içinde dönmezseniz aynı kural uygulanır. Yanıtınız kaydedildikten sonra bu kural uygulanmaz.</div>
   <div class="k" style="margin-top:10px">Numaranızı yalnızca öğretim elemanı görür.</div>`;
   document.getElementById('go').onclick = async () => {
     const pin = document.getElementById('pin').value.trim(), name = document.getElementById('name').value.trim().replace(/\s+/g, ' '), no = document.getElementById('no').value.trim();
@@ -148,7 +173,7 @@ function kendiliginden() {
   const st = P.st; if (!P.loaded || !st || st.phase !== 'question' || !st.kap || !scored(st)) return;
   const qk = st.qk, s = P.sel[qk]; if (s == null || P.auto[qk] || P.pending[qk] != null || saved(qk) || isLeft(qk)) return;
   const h = readHid();
-  if (h && h.pin === P.pin && awayIn(Math.max(h.at, st.open || 0), leftEnd(st, NET.now()), st.pz) > TOL) return;
+  if (h && h.pin === P.pin && awayIn(Math.max(h.at, st.open || 0), leftEnd(st, NET.now()), st.pz) > tol(h, st.open)) return;
   P.auto[qk] = 1; send(qk, 'ans', { a: s });
 }
 
@@ -174,7 +199,7 @@ function options(st, pick, lock, okIdx) {
 const other = () => `<button class="btn" id="other" style="background:var(--rec);color:var(--ink);box-shadow:none;font-size:17px" onclick="leaveSession()">Başka oturuma katıl</button>`;
 function leaveSession() { localStorage.removeItem(SK()); P.unsub.forEach(f => f && f()); P.unsub = []; P.pin = null; P.st = null; P.me = {}; P.loaded = false; history.replaceState(null, '', location.pathname); vJoin(); }
 function render() {
-  clearInterval(P.tick);
+  clearInterval(P.tick); odak();
   const st = P.st; if (!P.pin) return;
   if (!P.me.me) return;
   /* aynı numara başka bir cihazda kayıtlıysa bu cihaz onaya kadar hiçbir sonuç görmez */
