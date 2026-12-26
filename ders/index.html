@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ders-anket" content="gorus-v1">
+<meta name="ders-anket" content="bagimsiz-v2">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#18364B">
 <meta name="referrer" content="no-referrer">
@@ -170,7 +170,7 @@ textarea,input{scroll-margin-top:145px;scroll-margin-bottom:105px}
   <div class="kvCap"><span>4 yazılı görüş · 10 seçim</span><span>KVKK · DRS-F3</span></div>
   <h1 id="noticeTitle">Katılım ve kişisel veriler hakkında</h1>
   <p><strong>Burdur Mehmet Akif Ersoy Üniversitesi</strong><br><span class="kvDept">Bucak İşletme Fakültesi · Ekonomi ve Finans Bölümü</span></p>
-  <p>Bu dersin hangi yönleri işinize yaradı? Gelecek dönem için önerilerinizi öğrenmek istiyoruz. Anketin iki bölümü de aynı sayfada açılır. Yanıtlarınız notunuzu etkilemez.</p>
+  <p>Bu dersin hangi yönleri işinize yaradı? Gelecek dönem için önerilerinizi öğrenmek istiyoruz. İki bölümü aynı sayfada kendi hızınızda tamamlayabilirsiniz. Yanıtlarınız notunuzu etkilemez.</p>
   <p>6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında, dersin geliştirilmesi ve uygulamanın işleyişinin kontrolü için aşağıdaki bilgiler elektronik ortamda işlenir.</p>
   <ul>
     <li>Tarayıcı oturumunuz, otomatik oluşturulan rumuzunuz ve katılım teyitleriniz,</li>
@@ -179,7 +179,7 @@ textarea,input{scroll-margin-top:145px;scroll-margin-bottom:105px}
   </ul>
   <p>Taslak bu tarayıcıda ve sunucuda saklanır. Öğretim elemanı yanıtlarınızı rumuzunuzla görebilir. Kendinize veya başkasına ait kişisel bilgi yazmayın.</p>
   <p>Haklarınız hakkında bilgi için üniversitemizin <a href="https://mehmetakif.edu.tr/tr/content/12096" target="_blank" rel="noopener noreferrer">KVKK Aydınlatma Metni</a> sayfasını inceleyebilirsiniz.</p>
-  <div class="kvNote"><h2>Kendi telefonunuzdan katılın</h2>İki bölüm boyunca bu sayfada kalın. Ekran bölündüğünde veya başka bir uygulamaya geçtiğinizde yanıt girişi durabilir.</div>
+  <div class="kvNote"><h2>Kendi telefonunuzdan katılın</h2>Şıkların sırası katılımcıya ve soruya göre değişebilir. Her seçim için 30 saniyeniz var. Süre dolarsa işaretlediğiniz yanıt gönderilir. Seçiminiz yoksa aynı sorunun süresini yenileyebilirsiniz. İki bölüm boyunca bu sayfada kalın. Ekran bölündüğünde veya başka bir uygulamaya geçtiğinizde yanıt girişi durabilir.</div>
   <form id="kvForm" autocomplete="off">
     <label for="kvRead"><input type="checkbox" id="kvRead" required autocomplete="off"><span>Kişisel verilerimin işlenmesine ilişkin aydınlatma metnini okudum ve bilgilendirildim.</span></label>
     <label for="kvRules"><input type="checkbox" id="kvRules" required autocomplete="off"><span>Katılım bilgilerini okudum. Anketi bir kez, kendi görüşlerimle dolduracağım.</span></label>
@@ -213,11 +213,6 @@ window.setupExamNotice = function(launch) {
 };
 </script>
 <style>
-#examQuiz{display:block;position:fixed;inset:0;border:0;width:100%;height:100%;height:100dvh;background:#fff;z-index:999999}
-body.inQuiz{overflow:hidden}body.inQuiz>*:not(#examQuiz):not(#p4Swap),body.inQuiz:not(.p4Finished)>#p4Swap{display:none!important}
-body.inQuiz.p4Finished{display:flex;flex-direction:column;box-sizing:border-box;height:100vh;height:100dvh;min-height:0;padding:0;margin:0}
-body.inQuiz.p4Finished>#examQuiz{order:1;flex:1 1 auto;position:static;min-height:0;height:auto}
-body.inQuiz.p4Finished>#p4Swap{display:block!important;order:2;box-sizing:border-box;flex:0 0 auto;overflow:auto;max-height:65vh;max-height:65dvh;width:100%;background:#f2f7f8;color:#183c48;margin:0 auto!important;padding:0 16px env(safe-area-inset-bottom)!important}
 #p4Swap{font-family:inherit;background:#f2f7f8;color:#183c48;border-radius:10px}
 #p4Swap summary{font-size:14px;padding:12px 0;min-height:44px;box-sizing:border-box}
 #p4Swap label{display:block;color:#183c48;margin:8px 0;font-size:14px}
@@ -234,13 +229,67 @@ body.inQuiz.p4Finished>#p4Swap{display:block!important;order:2;box-sizing:border
 <div id="leftTime" hidden></div>
 <div class="card" id="draftAlert" role="alert" hidden></div>
 <div class="card" id="deliveryIssue" role="alert" hidden></div>
-<article id="pauseReport" class="card navy" hidden><h2>Yazılı görüş bölümü kapandı</h2><p id="pauseHint"></p><p>Görüşleriniz henüz gönderilmedi. Ek süre açılırsa buradan devam edebilirsiniz. İkinci bölüm başladığında maddeler bu ekranda açılacak.</p></article>
-<article id="waitingStart" class="card navy" role="status" hidden>
- <div class="k" style="color:#9ee6dc">KATILIM ONAYLANDI</div>
- <h2 style="color:white;margin:14px 0 10px">Ortak başlangıç bekleniyor</h2>
- <p>Öğretim elemanı süreyi başlattığında yazılı görüş alanları kendiliğinden açılacak.</p>
- <p style="margin-top:14px">Bu sayfayı açık tutun. Henüz süreniz başlamadı.</p>
-</article>
+<article id="pauseReport" class="card navy" hidden><h2>Anket kapalı</h2><p id="pauseHint"></p></article>
+<style>
+#solo {max-width:580px;margin:0 auto;--muted:#466173}
+body.choosing{padding-bottom:env(safe-area-inset-bottom)}
+body.choosing > header{display:flow-root}
+body.choosing header .s,body.choosing header .t{display:none}
+body.choosing header:after{display:block;content:"2 / 2    ·    Tercihleriniz";font-size:16px;font-weight:700;line-height:44px}
+body.choosing #gmAc{margin-bottom:0}
+body.choosing #status{max-width:612px;padding-top:8px;font-size:13px}
+body.choosing main{padding-top:10px}
+body.choosing #p4Swap:not([hidden]){margin:0 auto!important}
+#solo .stepInfo{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#soloNumber{font-size:15px;color:var(--muted);font-weight:750}
+#soloTime{font:750 16px var(--font);font-variant-numeric:tabular-nums;color:#075a53;border-radius:20px;background:#d9eee8;padding:5px 12px}
+#soloTime.urgent{background:#ffecd6;color:#873908}
+#stepBars{display:flex;gap:4px;margin:10px 0 16px}
+#stepBars i{flex:1;border-radius:4px;background:#d6e1e5;height:5px}
+#stepBars .saved{background:#087267}#stepBars .now{background:#ce8715}
+#soloQ{outline:none;font-size:clamp(18px,4.85vw,23px);line-height:1.28;letter-spacing:-.24px;margin-bottom:16px;overflow-wrap:anywhere}
+#itemNote{margin:-5px 0 10px;font-size:13px;line-height:1.3;font-weight:600;color:#315d67}
+#soloOptions{display:grid;gap:7px}
+#soloOptions button{min-width:0;overflow-wrap:anywhere}
+#soloOptions button b{font-variant-numeric:tabular-nums}
+#soloOptions button{cursor:pointer;display:flex;align-items:center;gap:12px;border-radius:13px;border:1.5px solid #bfd1d8;min-height:48px;padding:8px 12px;color:#17354a;background:#fff;font:600 16px/1.27 var(--font);text-align:left}
+#soloOptions button b{font-size:13px;display:grid;place-items:center;border:1px solid #d2dfe3;border-radius:50%;width:28px;height:28px;flex:none;background:#edf4f6;color:#425d70}
+#soloOptions button[aria-pressed=true]{background:#e1f4ee;border-color:#03675f;box-shadow:inset 0 0 0 1px #03675f;color:#064d49}
+#soloOptions button[aria-pressed=true] b{background:#006a62;border-color:#006a62;color:#fff}
+#soloOptions button[aria-pressed=true]::after{margin-left:auto;content:'✓';font-size:17px}
+#soloActions{margin:10px 0 0;display:grid;gap:7px}
+#soloHint{font-size:14px;line-height:1.35;color:#395569;margin-top:8px}
+#soloHint.issue{color:#883508}
+#soloActions button{min-height:49px;padding:12px}
+#soloSend:disabled{opacity:1;background:#d5e1e5;color:#415868}
+#soloDone{padding:26px 20px;text-align:left}
+#soloDone h2{font-size:25px;color:var(--navy);margin:12px 0}
+#soloDone p{margin:10px 0;font-size:16px}
+#soloDone .stamp{border-top:1px solid #dee7ea;padding-top:14px;font-size:14px;color:var(--muted)}
+#soloDone .check{color:#fff;background:#077165;border-radius:50%;display:grid;place-items:center;width:43px;height:43px;font-size:24px}
+@media(max-height:740px){#soloOptions{gap:5px}#soloOptions button{min-height:44px;padding:6px 10px}#soloQ{margin-bottom:10px}#stepBars{margin:8px 0 12px}#soloHint{font-size:13px}#soloActions{margin-top:8px}}
+</style>
+<div id="solo" hidden>
+ <article id="soloCard" hidden>
+   <div class="stepInfo"><span id="soloNumber"></span><span id="soloTime" role="timer" aria-label="Kalan süre"></span></div>
+   <div id="stepBars" aria-hidden="true"></div>
+   <h2 id="soloQ" tabindex="-1"></h2>
+   <p id="itemNote" hidden>Şık sırası değişebilir. Seçenek metnini okuyun.</p>
+   <div id="soloOptions" role="group" aria-labelledby="soloQ"></div>
+ </article>
+ <div id="soloActions">
+   <button class="btn pri" id="soloSend" type="button" disabled>Yanıtı gönder</button>
+   <button class="btn sec" id="soloRetry" type="button" hidden>Bu soruya devam et</button>
+ </div>
+ <p id="soloHint" role="status"></p>
+ <article id="soloDone" class="card" hidden role="status">
+   <span class="check" aria-hidden="true">✓</span>
+   <h2>Anketiniz tamamlandı</h2>
+   <p>Dört yazılı görüşünüz ve 10 seçiminiz kaydedildi. Katılımınız için teşekkür ederiz.</p>
+   <p id="soloProof" class="stamp"></p>
+   <p>Bu sayfayı kapatabilirsiniz.</p>
+ </article>
+</div>
 <div id="rosterGate" hidden></div>
 <article class="card" id="lobby" hidden>
 <div class="k">Ders geri bildirimi</div><h2 id="question">Katılım</h2><p class="lead" style="margin-top:10px">Oturum açıldığında bu telefon için bir rumuz oluşturulacak.</p>
@@ -248,7 +297,7 @@ body.inQuiz.p4Finished>#p4Swap{display:block!important;order:2;box-sizing:border
 <button type="button" id="retry" class="btn sec" hidden>Yeniden dene</button>
 
 </article>
-<div id="receipt" role="status" class="card navy" hidden><h2 id="received"></h2><p id="proof"></p><p id="sentHint" style="margin-top:12px">İkinci bölüm başladığında bu ekran kendiliğinden değişecek. Lütfen sayfayı açık tutun.</p><button type="button" class="btn sec" id="backQuiz" hidden>İkinci bölüme dön</button> <button class="btn sec" id="leave" hidden>Çıkış</button></div>
+<div id="receipt" role="status" class="card navy" hidden><h2 id="received"></h2><p id="proof"></p><p id="sentHint" style="margin-top:12px">Görüşleriniz kaydedildi.</p><button type="button" class="btn sec" id="backQuiz" hidden>İkinci bölüme dön</button> <button class="btn sec" id="leave" hidden>Çıkış</button></div>
 <div id="work" hidden>
 <section class="on">
  <p id="participant" class="hint"></p>
@@ -283,7 +332,7 @@ body.inQuiz.p4Finished>#p4Swap{display:block!important;order:2;box-sizing:border
 <script>
 (function(){
 'use strict';
-const help='Bağlantı kurulamadı. Gözetmene bildirin ve yeniden deneyin.';
+const help='Rumuz doğrulanamadı. İnternetinizi kontrol edin. Öğretim paneli açıkken yeniden deneyin.';
 window.dersApi=function(D,db,uid,kind,sid){
  const base='dersFinalCheck/'+kind+'/'+sid+'/'+uid;
  return {kind,request(no,confirm){
@@ -410,7 +459,7 @@ function dersDb(D){
   #gmAc,#gmP button{cursor:pointer;min-height:42px;line-height:1.2;padding:9px 12px;border:0;border-radius:12px;font:700 14px/1.2 var(--font);color:var(--navy);background:#e4f2f0}
   #gmAc{float:right;margin:0 0 5px 10px;max-width:47%;background:#cefbf0;color:#064c47;min-height:44px}
   #gmAc.has{background:#f6d885;color:#453106}
-  body.inQuiz #gmAc,#gmP:not([open]){display:none}
+  #gmP:not([open]){display:none}
   #gmP{margin:auto;color:var(--ink);background:white;border-radius:19px;border:0;width:min(calc(100vw - 20px),490px);max-width:100vw;max-height:none;overflow:hidden;padding:0;box-shadow:0 10px 70px #0d303b50}
   #gmP[open]{display:flex;flex-direction:column;height:min(610px,85vh);height:min(610px,85dvh)}
   #gmP::backdrop{background:#0b2538ab}
@@ -446,15 +495,16 @@ function dersDb(D){
    <textarea id="gmText" aria-label="Gözetmene mesajınız" maxlength="240" autocomplete="off" rows="2" placeholder="Gözetmene mesaj yazın"></textarea>
    <div class="gmBar"><button id="gmHide" type="button">Bende gizle</button><small id="gmCount"></small><button id="gmSend" type="submit">Gönder</button></div><p id="gmErr" role="status"></p></form>`;
   const by=id=>dialog.querySelector('#gm'+id),feed=by('List'),box=by('Text'),send=by('Send'),hint=by('Hint'),err=by('Err'),hide=by('Hide'),count=by('Count');
-  by('Alias').textContent=String(ad||'')+' · Süre işlemeye devam eder';
+  by('Alias').textContent=String(ad||'');
   document.head.append(style);head.prepend(button);document.body.append(dialog);
-  const blocked=()=>!!window.p4Ended||document.body.classList.contains('inQuiz')||document.getElementById('cover')?.hidden===false||!button.isConnected;
+  const blocked=()=>!!window.p4Ended||document.getElementById('cover')?.hidden===false||!button.isConnected;
   function close(){
    seenSince.clear();
    if(dialog.open)dialog.close();
   }
   function layout(){
    if(!dialog.open)return;
+   by('Alias').textContent=String(ad||'')+(document.body.classList.contains('choosing')?' · Soru süresi devam eder':'');
    const v=window.visualViewport,height=v?.height||innerHeight;
    const h=Math.min(610,Math.max(200,height-18));
    dialog.style.height=h+'px';
@@ -682,7 +732,7 @@ async function p4Student(D,db,id,device){
   D.goOffline(db);
   const msg=document.createElement('main');msg.setAttribute('role','alert');
   msg.style.cssText='max-width:32rem;margin:10vh auto;padding:22px;font:17px/1.55 system-ui;background:white;color:#132f42';
-  document.body.classList.remove('inQuiz','p4Finished');msg.textContent=txt;document.body.replaceChildren(msg);
+  document.body.classList.remove('choosing');msg.textContent=txt;document.body.replaceChildren(msg);
  }
  D.onValue(link,s=>{if(s.val()!==to)stop(s.val()==='OFF'?'Oturumunuz onayla başka cihaza aktarıldı. Buradan devam edemezsiniz.':'Cihaz yetkisi değişti. Ekranı öğretim elemanıyla birlikte yeniden açın.')},()=>stop('Cihaz yetkisi doğrulanamadı. Öğretim elemanına bildirin.'));
  const view=document.createElement('details');view.id='p4Swap';
@@ -706,26 +756,36 @@ async function p4Student(D,db,id,device){
   };
  }
  const tell=txt=>{const n=document.getElementById('p4Sync');if(n&&!stopped)n.textContent=txt};
- async function flush(){
-  if(syncing||stopped||!next||frozen||tabEnded)return;
-  if(!online){tell('Bağlantı yok. Taslak bu tarayıcıda bekliyor.');return}
-  if(!(normalTime()||lateTime()))return;
-  syncing=true;
-  try{
-   while(next&&!stopped&&!frozen&&!tabEnded&&online){
-    const body=next;next=null;
-    if(body===acked)continue;
-    tell('Taslak eşitleniyor…');
-    const rev=version+1;
-    await D.set(draft,{body,device,rev,at:D.serverTimestamp()});
-    version=rev;acked=body;tell('Taslak sunucuda · sürüm '+rev);
+ let chain=Promise.resolve();
+ async function write(body){
+   if(stopped||tabEnded||staleDraft)throw Error('Bu cihazda kayıt yapılamıyor.');
+   if(body===acked)return;
+   if(!online||!(normalTime()||lateTime()))throw Error('Anket şu anda yanıt almıyor.');
+   const rev=version+1;
+   tell('Taslak eşitleniyor…');
+   try{
+     await D.set(draft,{body,device,rev,at:D.serverTimestamp()});
+   }catch(err){
+     if(!online)throw err;
+     const d=(await D.get(draft)).val();
+     if(!d||d.body!==body||d.rev!==rev||d.device!==device){
+       if(d?.rev>version)markStale();
+       throw err;
+     }
    }
-  }catch{
-   if(!stopped&&!frozen){
-    tell('Taslak sunucuda doğrulanamadı. Bu ekranı kapatmayın.');
-    if(online)try{const d=(await D.get(draft)).val();if(d?.rev>version)markStale()}catch{}
-   }
-  }finally{syncing=false}
+   version=rev;acked=body;tell('Taslak sunucuda · sürüm '+rev);
+ }
+ function queued(body){
+   const job=chain.then(()=>write(body));
+   chain=job.catch(()=>{tell('Taslak doğrulanamadı. Sayfayı açık tutun.')});
+   return job;
+ }
+ function flush(){
+   if(!next||frozen||tabEnded||stopped||staleDraft)return;
+   if(!online){tell('Çevrimdışı · Son taslak bu tarayıcıda.');return}
+   if(!normalTime()&&!lateTime())return;
+   const body=next;next=null;
+   queued(body).catch(()=>{if(!next&&!pending&&!frozen&&body===draftBase)next=body});
  }
  return {uid,device,async restore(){
    const d=(await D.get(draft)).val();
@@ -733,7 +793,7 @@ async function p4Student(D,db,id,device){
    version=d.rev;priorDevice=d.device;acked=d.body;
    tell('Son doğrulanan taslak · sürüm '+version);
    return {body:d.body,other:priorDevice!==device};
- },push(raw){next=raw;flush()},flush};
+ },push(raw){next=raw;flush()},flush,checkpoint(raw){next=null;return queued(raw)}};
 }
 
  async function student(id){
@@ -786,6 +846,7 @@ function markStale(){
  staleDraft=true;clearTimeout(saveT);
  $('#ack').checked=false;$('#send').disabled=true;
 
+ if(S.solo){$('#solo').inert=true;$('#soloSend').disabled=true;}
  draftWarning('Bu anket başka bir sekmede değişti. Bu sekmeden kayıt ve teslim durduruldu. Geçerli taslağı kontrol etmesi için gözetmene bildirin.')
 }
 function storageFailure(){
@@ -793,7 +854,7 @@ function storageFailure(){
  draftWarning('Bu tarayıcıda taslak kaydı doğrulanamadı. Teslim onayı gelene kadar bu sekmeyi açık tutun.')
 }
 function persist(){
- if(!KEY||frozen||tabEnded||staleDraft||!draftReady)return;
+ if(!KEY||pending||frozen||S.solo||tabEnded||staleDraft||!draftReady)return;
  try{
   const raw=JSON.stringify(S),current=localStorage.getItem(KEY);
   // Sekme kapanırken eski içeriği geri yazma. Değişiklik yoksa hiç yazma.
@@ -805,7 +866,7 @@ function persist(){
 }
 function save(){if(!pending){$("#ack").checked=false;errorMsg='';}clearTimeout(saveT);saveT=setTimeout(persist,180);invalidatePdf();refresh()}
 addEventListener('storage',e=>{
- if(!KEY||frozen||tabEnded||!draftReady||(e.key!==KEY&&e.key!==null))return;
+ if(!KEY||tabEnded||!draftReady||(e.key!==KEY&&e.key!==null))return;
  try{if(localStorage.getItem(KEY)!==draftBase)markStale()}catch{storageFailure()}
 });
 addEventListener('pagehide',()=>{
@@ -844,7 +905,7 @@ function invalidatePdf(){window.__pdfReady=false}
 const sessionKeys=new URLSearchParams(location.search).getAll('s');
 const session=sessionKeys.length===1?sessionKeys[0]:'';
 const filmSession=false;
-const studentPage="\u003c!doctype html>\n\u003chtml lang=\"tr\">\u003chead>\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n\u003cmeta name=\"referrer\" content=\"no-referrer\">\n\u003ctitle>Ders anketi · Seçimler\u003c/title>\n\u003cstyle>html,body{margin:0;background:#f4f8fa;color:#13354b;font-family:system-ui,sans-serif}\n#quizRoot{--ink:#17120F;--paper:#F3ECDF;--red:#D42A1E;--yel:#F5C23B;--blue:#1F4E8C;--kraft:#8A6A4A;--rec:#FFFDF8}\n#quizRoot *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}\n#quizRoot{min-height:100%;background:var(--paper);color:var(--ink);font-family:\"Avenir Next\",\"Helvetica Neue\",Arial,sans-serif}\n#quizRoot{-webkit-user-select:none;user-select:none}\n#quizRoot #app{max-width:560px;margin:0 auto;padding:16px 16px 40px}\n#quizRoot header{display:flex;justify-content:space-between;font:700 13px Menlo,monospace;letter-spacing:.06em;border-bottom:4px solid var(--ink);padding-bottom:8px;margin-bottom:16px}\n#quizRoot h1{font:800 34px/1.05 \"Avenir Next Condensed\",\"Arial Narrow\",sans-serif}\n#quizRoot .k{font:700 13px Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}\n#quizRoot .q{font-size:19px;font-weight:700;line-height:1.3;margin:10px 0 14px}\n#quizRoot label{display:block;font:700 13px Menlo,monospace;margin-top:14px}\n#quizRoot input,#quizRoot textarea{width:100%;font:600 20px \"Avenir Next\",Arial,sans-serif;padding:12px;border:4px solid var(--ink);background:var(--rec);border-radius:0;margin-top:6px;-webkit-user-select:text;user-select:text}\n#quizRoot textarea{height:150px;font-size:17px}\n#quizRoot .btn{display:block;width:100%;margin-top:16px;font:800 22px \"Avenir Next Condensed\",\"Arial Narrow\",sans-serif;letter-spacing:.04em;padding:16px;border:4px solid var(--ink);background:var(--ink);color:var(--paper);box-shadow:6px 6px 0 var(--kraft)}\n#quizRoot .btn[disabled]{opacity:.4;box-shadow:none}\n#quizRoot .opt{position:relative;display:flex;align-items:center;width:100%;text-align:left;margin-top:12px;min-height:64px;padding:10px 12px 10px 64px;border:4px solid var(--ink);background:var(--rec);font:600 16px/1.25 \"Avenir Next\",Arial,sans-serif;color:var(--ink);box-shadow:5px 5px 0 var(--ink)}\n#quizRoot .opt .l{position:absolute;left:0;top:0;bottom:0;width:50px;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 26px \"Avenir Next Condensed\",\"Arial Narrow\",sans-serif}\n#quizRoot .opt .l i{font:400 9px Menlo;letter-spacing:2px}\n#quizRoot .opt.stp{border-style:dashed;border-radius:16px}\n#quizRoot .opt.stp .l{border-radius:10px 0 0 10px}\n#quizRoot .opt.sel{background:var(--yel)}\n#quizRoot .opt.lock{box-shadow:none;opacity:.55}\n#quizRoot .opt.lock.sel{opacity:1}\n#quizRoot .mx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}\n#quizRoot .mx .opt{min-height:96px;padding:34px 8px 10px 10px;font-size:14px;margin-top:0}\n#quizRoot .mx .opt .l{width:auto;height:28px;bottom:auto;right:0;flex-direction:row;gap:8px;font-size:20px}\n#quizRoot .ax{font:700 12px Menlo,monospace;text-align:center;margin-top:12px}\n#quizRoot .tm{font:800 26px \"Avenir Next Condensed\",\"Arial Narrow\",sans-serif;border:4px solid var(--ink);padding:2px 12px;background:var(--rec)}\n#quizRoot .tm.low{background:var(--red);color:#fff}\n#quizRoot .tm.pause{background:var(--yel)}\n#quizRoot .msg{border:4px solid var(--ink);background:var(--rec);padding:16px;margin-top:16px;font-size:17px;line-height:1.35;box-shadow:6px 6px 0 var(--ink)}\n#quizRoot .msg b{display:block;font:800 26px \"Avenir Next Condensed\",\"Arial Narrow\",sans-serif;margin-bottom:4px}\n#quizRoot .msg.no{background:var(--red);color:#fff}\n#quizRoot .err{color:var(--red);font-weight:700;margin-top:10px}\n:root[data-tema=\"sunum\"] #quizRoot{--ink:#18364B;--paper:#F4F7F8;--red:#B8322A;--yel:#F2C14E;--blue:#087E83;--kraft:#8A9BA8;--rec:#FFFFFF}\n:root[data-tema=\"kontrast\"] #quizRoot{--ink:#000000;--paper:#FFFFFF;--red:#A3140C;--yel:#FFD54A;--blue:#004A99;--kraft:#666666;--rec:#FFFFFF}\n:root[data-tema=\"kurumsal\"] #quizRoot{--ink:#0B3D91;--paper:#EEF3FA;--red:#B8322A;--yel:#FFD166;--blue:#1F62B5;--kraft:#8FA3BF;--rec:#FFFFFF}\n:root[data-tema=\"zumrut\"] #quizRoot{--ink:#0F4C3A;--paper:#F1F7F4;--red:#B8322A;--yel:#F2C14E;--blue:#0B7C72;--kraft:#8AA79B;--rec:#FFFFFF}\n#quizRoot #odak{display:none;position:fixed;inset:0;z-index:9;background:var(--red);color:#fff;padding:24px;flex-direction:column;justify-content:center;text-align:center;font-size:19px;line-height:1.4}\n#quizRoot #odak b{font:800 32px/1.1 \"Avenir Next Condensed\",\"Arial Narrow\",sans-serif;margin-bottom:12px}\n\n\n#quizRoot[hidden]{display:none!important}\n#quizRoot{min-height:100vh;min-height:100dvh;--ink:#13354b;--paper:#f4f8fa;--blue:#006c68;--rec:#fff}\n:root[data-tema=\"sunum\"] #quizRoot{--ink:#13354b;--paper:#f4f8fa;--blue:#006c68;--red:#ab3031;--yel:#f8dc8b}\n#quizRoot #app{padding:clamp(20px,5vw,32px) 20px max(28px,env(safe-area-inset-bottom));overflow-wrap:anywhere}\n#quizRoot header{font:700 12px/1.35 system-ui,sans-serif;letter-spacing:.065em;border-bottom:2px solid var(--blue);color:var(--blue);gap:14px;align-items:center;margin-bottom:20px;padding-bottom:12px}\n#quizRoot h1{font:750 clamp(26px,6.25vw,34px)/1.16 system-ui,sans-serif;letter-spacing:-.025em}\n#quizRoot label{font:650 15px/1.4 system-ui,sans-serif;margin-top:18px}\n#quizRoot .k{font:600 13px/1.45 system-ui,sans-serif;text-transform:none;letter-spacing:.005em}\n#quizRoot input,#quizRoot textarea{border:1px solid #99b4c1;border-radius:10px;font:500 18px/1.3 system-ui,sans-serif;color:var(--ink)}\n#quizRoot input:focus-visible,#quizRoot button:focus-visible,#quizRoot textarea:focus-visible{outline:3px solid var(--blue);outline-offset:3px}\n#quizRoot .btn,#quizRoot .msg,#quizRoot .opt,#quizRoot .tm{box-shadow:none;border-radius:12px;border-width:1px}\n#quizRoot .btn{padding:14px;font:700 18px/1.3 system-ui,sans-serif;letter-spacing:.01em;background:var(--blue);border-color:var(--blue);color:#fff;cursor:pointer}\n#quizRoot .opt{overflow:hidden}\n#quizRoot .opt.sel{outline:2px solid var(--ink)}\n#quizRoot .msg{line-height:1.5}\n#quizRoot .msg b{font:700 19px/1.3 system-ui,sans-serif;margin-bottom:8px}\n#quizRoot #kural{border-color:#c7d9df}\n#quizRoot #kural b{color:var(--blue)}\n#quizRoot .err:empty{display:none}\n\u003c/style>\n\u003cmeta name=\"robots\" content=\"noindex,nofollow\">\n\u003cstyle>\n#quizRoot .studentName{font:700 21px/1.35 system-ui;color:var(--blue);margin-top:14px}\n#quizRoot .welcome{margin-top:20px;line-height:1.5}\n#quizRoot #retry{min-height:48px}\n#quizRoot #quizClosed{font-family:system-ui,sans-serif}\n#quizRoot #publicationPending{max-width:38ch;margin-top:14px;font-size:17px;line-height:1.58}\n\n#quizRoot #app{padding:14px clamp(12px,4vw,20px) max(24px,env(safe-area-inset-bottom))}\n#quizRoot header{margin-bottom:10px;letter-spacing:.03em;padding-bottom:8px}\n#quizRoot .tm{font-size:21px;min-width:3.5ch;text-align:center}\n#quizRoot .opt{font:600 clamp(15px,3.8vw,17px)/1.22 system-ui,sans-serif;min-height:clamp(44px,6.3dvh,56px);padding:7px 9px 7px 51px;margin-top:8px}\n#quizRoot .opt .l{width:40px;font:700 19px system-ui}\n#quizRoot .opt .l i{display:none}\n#quizRoot .q{font-size:clamp(17px,4.5vw,20px);margin:7px 0 12px}\n#quizRoot .btn{margin-top:12px;padding:11px}\n#quizRoot .opt.sel .l{background:var(--blue)}\n#quizRoot .k{line-height:1.35}\n#quizRoot #quizClosed p{font-size:17px;line-height:1.5;margin-top:12px}\n@media(max-height:650px){#quizRoot #app{padding-top:8px}#quizRoot .opt{min-height:44px;margin-top:6px}}\n#quizRoot #saved{border-color:var(--blue)}\n\u003c/style>\n\u003c/head>\u003cbody>\u003cdiv id=\"quizRoot\">\u003cmain id=\"app\" tabindex=\"-1\">\u003cdiv class=\"msg\" role=\"status\">Anket açılıyor…\u003c/div>\u003c/main>\n\u003cdiv id=\"odak\" role=\"alert\">\u003c/div>\u003c/div>\n\u003cscript>\n'use strict';\n(() => {\nconst app=document.getElementById('app');\nconst temaKur=ad=>document.documentElement.setAttribute('data-tema',ad||'sunum');\ntemaKur('sunum');\nconst esc = s => String(s == null ? '' : s).replace(/[&\u003c>\"']/g, c => ({ '&': '&amp;', '\u003c': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' }[c]));\nconst LET = ['A', 'B', 'C', 'D', 'E', 'F'];\nconst P = { loaded: false, published: null, defer: {}, pin: null, st: null, me: {}, sel: {}, pending: {}, failed: {}, leftLocal: {}, auto: {}, unsub: [], tick: null, err: '' };\nconst scored = st => st.type === 'mc' || st.type === 'tf';\nconst saved = qk => (P.me.ans || {})[qk] || null;\nconst isLeft = qk => !!(P.me.left || {})[qk] || !!P.leftLocal[qk];\n\n// Yalnız bu sekmede ve bu ankette, henüz gönderilmemiş seçenek.\nlet choiceKey='',choiceWarning=false;\nfunction choiceScope(b){return JSON.stringify(['test-secim-v1',b.sid,b.pin,b.uid])}\nfunction clearChoice(){\n if(!choiceKey)return;\n try{sessionStorage.removeItem(choiceKey)}catch{}\n}\nfunction rememberChoice(st,a){\n const selection={id:st.packageId||'',qk:st.qk,open:st.open,i:st.i,n:st.o.length,a};\n P.sel[st.qk]=a;\n try{sessionStorage.setItem(choiceKey,JSON.stringify(selection));choiceWarning=false}\n catch{clearChoice();choiceWarning=true}\n}\nfunction restoreChoice(){\n const st=P.st,k=st.qk;\n if(!choiceKey||!P.loaded)return;\n if(st.phase!=='question'||st.final||st.lock||!scored(st)){\n   clearChoice();choiceWarning=false;P.sel={};return\n }\n // Yerel Firebase yansıması gönderim sırasında kesin kayıt değildir.\n if(P.pending[k]!=null)return;\n if(saved(k)||isLeft(k)){\n   clearChoice();choiceWarning=false;delete P.sel[k];return\n }\n // Kapanışta depodan yeni gönderim başlatma. Önceden ekranda seçilmiş\n // yanıtın mevcut toplama kuralı ve süre/odak kontrolleri geçerlidir.\n if(st.kap||(!st.paused&&NET.now()>=st.end)||P.sel[k]!=null)return;\n try{\n   const raw=sessionStorage.getItem(choiceKey);\n   if(raw===null)return;\n   const r=JSON.parse(raw);\n   if(r&&r.qk===k&&r.id===(st.packageId||'')&&r.i===st.i&&r.open===st.open&&\n      Number.isSafeInteger(st.open)&&r.n===st.o.length&&Number.isInteger(r.a)&&r.a>=0&&r.a\u003cr.n){\n     P.sel[k]=r.a\n   }else clearChoice()\n }catch{clearChoice()}\n}\n\nconst TOL = 3000;\nlet departure=null;\nconst readHid=()=>departure;\n/* Tek başına pencere boyutu ceza gerekçesi değildir. Gönderilmekte\n   olan yanıta müdahale edilmez, kesin sonuç sunucudan beklenir. */\nconst TOLB = 5000, TOLB_ONCE = 8000;\nconst tol = (h, acilis) => !h.b ? TOL : h.at \u003c (acilis || 0) ? TOLB_ONCE : TOLB;\n// Moving focus between this inline frame and the parent is not leaving the exam.\nfunction examDocument(){\n  try { return window.parent.document || document; } catch { return document; }\n}\nconst lostFocus=()=>{ const doc=examDocument();return !!(doc.hidden||typeof doc.hasFocus==='function'&&!doc.hasFocus()); };\n\nlet blurred = false;\nfunction bolunmus() {\n  const e = examDocument().documentElement;\n  return /Android/i.test(navigator.userAgent) && screen.height > 0 &&\n    (e.clientHeight / screen.height \u003c .6 || e.clientWidth / screen.width \u003c .7);\n}\nfunction recordAway() {\n  if (!P.pin) return;\n  const h = readHid(), st = P.st;\n  if (!h || h.pin !== P.pin) {\n    const qk = st && st.phase === 'question' && scored(st) ? st.qk : '';\n    departure={pin:P.pin,at:NET.now(),b:(document.hidden||examDocument().hidden)?0:1,qk};\n  } else if (document.hidden && h.b) {\n    h.b = 0;\n  }\n}\nfunction away() {\n  if (document.hidden || blurred || lostFocus()) {\n    blurred = true; recordAway(); return true;\n  }\n  return false;\n}\nfunction blocked() { return away() || bolunmus(); }\nfunction odak() {\n  const el = document.getElementById('odak'), st = P.st;\n  const a = !!(P.pin && P.loaded && st && st.phase === 'question' && !isLeft(st.qk) && (!saved(st.qk) || P.pending[st.qk] != null));\n  const f = a && away(), b = a && bolunmus(), lock = f || b;\n  app.inert = lock;\n  el.style.display = lock ? 'flex' : 'none';\n  if (!lock) { el.textContent = ''; return; }\n  const h = readHid();\n  const line = st.paused ? 'Süre durduruldu.' : st.kap || NET.now() >= st.end ? 'Yanıt süresi doldu.' : 'Süre işliyor.';\n  const reminder = f && scored(st) && !st.kap && !st.paused && NET.now() \u003c st.end && h\n    ? ' İzin verilen ayrılma süresi ' + tol(h, st.open)/1000 + ' saniyedir.' : '';\n  el.innerHTML = (b ? '\u003cb>Bölünmüş ekran algılandı\u003c/b>Anketi tam ekrana getirin. ' :\n    '\u003cb>Ankete geri dönün\u003c/b>Bu pencereyi etkinleştirin. ') + line + reminder;\n}\n/* Etkin olmayan sayfaya dokunmak tek başına dönüş sayılmaz. */\nfunction donus() {\n  if (document.hidden || lostFocus()) { away(); odak(); return; }\n  const was = blurred || !!(P.pin && readHid());\n  blurred = false;\n  if (!P.pin) return;\n  if (was) { checkLeft(); render(); } else odak();\n  kendiliginden();\n}\n\nlet focusTimer=0,offFocus=()=>{};\nfunction installFocus(){\n  offFocus();\n  const offs=[];\n  function on(target,key,fn){\n    target.addEventListener(key,fn);\n    offs.push(()=>target.removeEventListener(key,fn));\n  }\n  function follow(){\n    clearTimeout(focusTimer);\n    if (document.hidden || examDocument().hidden) {\n      blurred=true;recordAway();odak();return;\n    }\n    focusTimer=setTimeout(()=>{\n      if (document.hidden||lostFocus()) {blurred=true;recordAway();odak();}\n      else {donus();wake();}\n    },0);\n  }\n  for(const w of new Set([window,examDocument().defaultView].filter(Boolean))){\n    on(w,'blur',follow);\n    on(w,'focus',follow);\n    on(w,'resize',()=>{odak();kendiliginden()});\n    on(w.document,'visibilitychange',follow);\n  }\n  offFocus=()=>{clearTimeout(focusTimer);for(const off of offs)off()};\n  follow();\n}\nfunction guard(e) {\n  if (!P.pin || P.st?.phase !== 'question' || (!app.inert && !blocked())) return;\n  if (e.cancelable) e.preventDefault();\n  e.stopImmediatePropagation();\n  \n  if ((e.type === 'pointerdown' || e.type === 'keydown') && !document.hidden && !lostFocus()) donus();\n  else odak();\n}\nfor (const event of ['pointerdown','click','keydown','keyup','beforeinput','input','paste','drop','submit']) {\n  document.addEventListener(event, guard, true);\n}\nfunction mayAnswer(qk, auto = false) {\n  const st = P.st;\n  if (!P.loaded || !P.pin || !st || st.phase !== 'question' || qk !== st.qk ||\n      st.paused || NET.now() >= st.end || !!st.kap !== auto || (auto && !scored(st)) ||\n      st.final || st.lock || isLeft(qk) || saved(qk) || P.pending[qk] != null) return false;\n  if (blocked()) { odak(); return false; }\n  checkLeft();\n  return !isLeft(qk);\n}\nfunction mark(qk, ms) { P.leftLocal[qk] = 1; if (navigator.vibrate) navigator.vibrate([80, 60, 80]); NET.markLeft(P.pin, qk, Math.round(ms / 1000)).catch(e => console.error(e)); }\nfunction checkLeft() {\n  if (!P.pin || away() || !P.st || !P.loaded) return;      /* kendi kayıtlarım gelmeden karar verilmez */\n  const h = readHid(); if (!h) return;\n  departure=null; if (h.pin !== P.pin) return;\n  const st = P.st, now = NET.now();\n  /* Ayrılma başka bir soru açıkken başladı ve o soru kapandı: kayıt o soruya yazılır. Süre, yanıt süresinin\n     bittiği anda (soru daha erken kapatıldıysa kapanışta) kesilir. Arada tamamen kaçırılan sorular \"boş\" kalır. */\n  if (h.qk && (h.qk !== st.qk || st.phase !== 'question')) {\n    const hq = (st.hist || {})[h.qk];\n    if (hq) evaluateAway(h.qk, h, hq.o, hq.e, hq.pz);\n  }\n  if (st.phase !== 'question' || !scored(st)) return;\n  evaluateAway(st.qk, h, st.open, leftEnd(st, now), Object.values(st.pz || {}).concat(st.paused ? [{f:st.pAt,t:now}] : []));\n}\nfunction evaluateAway(qk,h,start,end,pauses) {\n  if (isLeft(qk)) return;\n  const ms = awayIn(Math.max(h.at,start || 0), end, pauses);\n  if (ms \u003c= tol(h,start)) return;\n  /* Bekleyen gönderime ait yerel Firebase yansısı sunucu onayı değildir.\n     Dönüşte ölçülen süre saklanır, ağda geçen ilave süre sayılmaz. */\n  if (P.pending[qk] != null) P.defer[qk] = ms;\n  else if (!saved(qk)) mark(qk,ms);\n}\n/* yanıt süresi dolduktan sonraki bekleme ayrılma sayılmaz */\nfunction leftEnd(st, now) { return st.kap ? Math.min(now, st.kap) : st.paused ? now : Math.min(now, st.end || now); }\n/* [start, end] aralığında, durdurmalar düşüldükten sonra kalan süre */\nfunction awayIn(start, end, pz) { let a = Math.max(0, end - start); Object.values(pz || {}).forEach(p => { a -= Math.max(0, Math.min(p.t, end) - Math.max(p.f, start)); }); return a; }\n/* soru sırasında ekranın kendiliğinden kararmasını önler (kararma da ayrılma sayılır) */\nlet WL = null;\nasync function wake() { try { if (P.pin && !document.hidden && navigator.wakeLock && !WL) { WL = await navigator.wakeLock.request('screen'); WL.addEventListener('release', () => { WL = null; }); } } catch (e) { /* desteklenmiyor */ } }\n\n\nconst wrongSession='Anket bölümleri eşleşmedi. Gözetmene bildirin.';\nconst wrongPerson='Kayıtlı katılımcının bilgileri ilk bölümle eşleşmedi. Gözetmene bildirin.';\nconst ended='Anket yeni katılımlara kapalı. Gözetmene başvurun.';\nconst failed='Anket bağlantısı kurulamadı. İnternet bağlantınızı kontrol edip yeniden deneyin.';\nlet NET=null,token=0,opening=0,sessionKey='';\nfunction validState(st,b){return !!st && st.dersFinal===true && st.source===b.sid}\nfunction samePerson(me,b){return !!me&&me.no===b.no&&me.name===b.name}\nfunction unavailable(st){return st.phase==='end'||st.lock!=null||!!st.final}\nfunction requireBridge(b){\n  if (!b||!b.D||!b.db||typeof b.uid!=='string'||!b.uid||/[.\\[\\]#$\\/]/.test(b.uid)||\n      !/^\\d{4}$/.test(String(b.pin))||typeof b.sid!=='string'||!b.sid||!/^\\d{10}$/.test(b.no)||\n      typeof b.name!=='string'||!b.name.trim()||!b.notice?.read||!b.notice?.rules||!b.notice.version||!b.notice.at){\n    throw Error(wrongSession);\n  }\n  const identity=JSON.stringify([b.uid,b.sid,String(b.pin),b.no,b.name]);\n  if(sessionKey && identity!==sessionKey)throw Error(wrongSession);\n  sessionKey=identity;\n  return {...b,pin:String(b.pin)};\n}\n\n// The host's private grading data has no place in student state. Use the\n// same strict field selection for opening the session and subsequent events.\nfunction readState(snapshot){\n  const data={};\n  const plain=typeof snapshot.child==='function'?null:snapshot.val();\n  const read=key=>typeof snapshot.child==='function'?snapshot.child(key).val():plain?.[key];\n  for(const key of ['dersFinal','source','packageId','phase','lock','final','tema','i','total','qk',\n                    'type','open','end','kap','paused','pAt','rem','pz','hist']){\n    data[key]=read(key);\n  }\n  if(data.phase==='question'&&!data.final&&!data.lock){\n    data.q=read('q');\n    data.o=Object.values(read('o')||{});\n    data.stamp=read('stamp');\n  }\n  return data;\n}\nfunction connect(b){\n  const {D,db,pin,uid}=b;\n  const base='jcp/'+pin+'/',selfPath='priv/'+uid;\n  const ref=k=>D.ref(db,base+k);\n  const get=async k=>(await D.get(ref(k))).val();\n  const stamp=()=>D.serverTimestamp();\n  if(typeof b.clockNow!=='function')throw Error(wrongSession);\n  const now=b.clockNow;\n  const state=async()=>{\n    const st=readState(await D.get(ref('state')));\n    if(!validState(st,b))throw Error(wrongSession);\n    return st;\n  };\n  async function join(active){\n    const st=await state();\n    if (!active())return;\n    const path=selfPath+'/me',prior=await get(path);\n    if (!active())return;\n    if(prior){\n      if(!samePerson(prior,b))throw Error(wrongPerson);\n      return;\n    }\n    if(st.final&&st.phase==='end'){b.p4Only=true;return}\n    if(unavailable(st))throw Error(ended);\n    const fresh=await state();\n    if(!active())return;\n    if(unavailable(fresh))throw Error(ended);\n    const me={name:b.name,no:b.no,at:stamp(),notice:b.notice};\n    try{\n      // The first writer creates this one leaf. Reopening must never overwrite it.\n      if(typeof D.runTransaction==='function'){\n        const tx=await D.runTransaction(ref(path),val=>active()&&val==null?me:undefined,{applyLocally:false});\n        if(!active())return;\n        if(!tx.committed&&!samePerson(tx.snapshot?.val(),b))throw Error(wrongPerson);\n      }else await D.set(ref(path),me);\n    }catch(e){\n      if(!active())return;\n      const existing=await get(path);\n      if(!existing)throw e;\n      if(!samePerson(existing,b))throw Error(wrongPerson);\n    }\n  }\n  const watch=(path,fn,onError)=>D.onValue(ref(path),snap=>fn(snap.val()),onError);\n  async function submit(p,kind,qk,val){\n    if(p!==pin||!(kind==='ans')||!validState(P.st,b)||unavailable(P.st))return null;\n    const path=selfPath+'/'+kind+'/'+qk;\n    try{await D.set(ref(path),{...val,t:stamp()})}\n    catch{return get(path)}\n    return {...val,t:now()};\n  }\n  async function markLeft(p,qk,s){\n    if(p!==pin||!validState(P.st,b)||P.st.lock||P.st.final)return;\n    await D.set(ref(selfPath+'/left/'+qk),{s,t:stamp()});\n  }\n  return {now,join,submit,markLeft,\n\n    state:(fn,bad)=>D.onValue(ref('state'),snap=>fn(readState(snap)),bad),\n    personal:(key,fn,bad)=>watch(selfPath+'/'+key,fn,bad),\n    connection:(fn,bad)=>D.onValue(D.ref(db,'.info/connected'),s=>fn(s.val()===true),bad),\n  };\n\n}\nfunction detach(){\n  ++token;\n  clearTimeout(opening);clearInterval(P.tick);offFocus();\n  for(const stop of P.unsub.splice(0)){if(typeof stop==='function')stop()}\n  P.pin=null;P.loaded=false;P.st=null;P.me={};P.published=null;\n  app.inert=false;\n  document.getElementById('odak').style.display='none';\n  if(WL){WL.release().catch(()=>{});WL=null;}\n}\nfunction fault(line){\n  detach();\n  app.innerHTML='\u003cheader>\u003cspan>DERS ANKETİ\u003c/span>\u003cspan>02\u003c/span>\u003c/header>\u003cdiv role=\"alert\" class=\"msg\">'+\n    esc(line)+'\u003c/div>\u003cbutton id=\"retry\" type=\"button\" class=\"btn\">Yeniden dene\u003c/button>';\n  document.getElementById('retry').onclick=start;\n}\nfunction attach(b,id){\n  choiceKey=choiceScope(b);\n  P.pin=b.pin;\n  installFocus();\n  if(document.hidden||lostFocus())recordAway();\n  const interrupted=()=>{if(id===token)fault(failed)};\n\n  let online=false;\n  function update(){\n    if(!P.loaded||!P.st||id!==token)return;\n    clearTimeout(opening);checkLeft();restoreChoice();render();kendiliginden();\n  }\n  function watch(subscribe){\n    if(id!==token)return;\n    const off=subscribe();\n    if(id===token)P.unsub.push(off);else off?.();\n  }\n  watch(()=>NET.state(st=>{\n    if(id!==token)return;\n    if(!validState(st,b))return fault(wrongSession);\n\n    const changed=P.st?.qk!==st.qk;\n    P.st=st;temaKur(st.tema);update();\n    if(changed)window.scrollTo(0,0);\n  },interrupted));\n  // Never subscribe to the student's parent record. It can contain private\n  // grading fields when a prior test version was used.\n  const needed=b.p4Only?[]:['me','ans','left'],seen=new Set();\n  if(b.p4Only){P.me.me={name:b.name,no:b.no};P.loaded=true;update()}\n  for(const key of needed){\n    watch(()=>NET.personal(key,value=>{\n      if(id!==token)return;\n      if(key==='me'&&!samePerson(value,b))return fault(wrongPerson);\n      P.me[key]=key==='me'?{name:value.name,no:value.no}:(value||{});\n      seen.add(key);P.loaded=seen.size===needed.length;update();\n    },interrupted));\n  }\n  function connectionStatus(up){\n    if(id!==token)return;\n    online=up;\n    \n    if(P.loaded&&P.st?.phase==='end')update();\n  }\n  watch(()=>NET.connection(connectionStatus,()=>connectionStatus(false)));\n  wake();\n}\nasync function start(){\n  detach();const id=token;\n  app.innerHTML='\u003cdiv role=\"status\" class=\"msg\">Anket açılıyor…\u003c/div>';\n  opening=setTimeout(()=>{if(id===token)fault(failed)},16000);\n  try{\n    const b=requireBridge(await window.parent.dersStudentBridge(window));\n    if(id!==token)return;\n    NET=connect(b);\n    await NET.join(()=>id===token);\n    if(id===token)attach(b,id);\n  }catch(e){\n    if(id===token)fault([wrongPerson,wrongSession,ended].includes(e?.message)?e.message:failed);\n  }\n}\naddEventListener('pagehide',()=>{detach();app.textContent=''});\naddEventListener('pageshow',e=>{if(e.persisted)start()});\nasync function send(qk, kind, val, auto = false) {\n  if (!mayAnswer(qk, auto)) return;\n  if (auto) P.auto[qk] = 1;\n  const pending = P.pending;\n  P.pending[qk] = val.a; delete P.failed[qk]; render();\n  try {\n    const rec = await NET.submit(P.pin, kind, qk, val);     /* sunucuda kayıtlı olan yanıt döner */\n    if (P.pending !== pending) return;\n    if (rec) { P.me = { ...P.me, [kind]: { ...(P.me[kind] || {}), [qk]: rec } }; }\n    else P.failed[qk] = 1;                                  /* sunucu kabul etmedi: yanıt kaydedilmedi */\n  } catch (e) { if (P.pending !== pending) return; console.error(e); P.failed[qk] = 1; }\n  if(P.pending!==pending)return;delete P.pending[qk];\n  /* gönderim sırasında sayfadan ayrılmış ve yanıt kaydedilmemişse ayrılma şimdi değerlendirilir */\n  const ms = P.defer[qk]; delete P.defer[qk];\n  if (ms && !saved(qk) && !isLeft(qk)) mark(qk,ms);\n  if(P.st&&P.st.qk===qk)restoreChoice();\n  render(); kendiliginden();\n}\n\n/* Otomatik kayıt yalnızca perdenin toplama aralığında ve etkin tam\n   pencerede yapılır. Dönüşte soru bitmişse yeni gönderim başlamaz. */\nfunction kendiliginden() {\n  const st = P.st;\n  if (!st || !st.kap || P.auto[st.qk] || P.sel[st.qk] == null) return;\n  send(st.qk, 'ans', { a: P.sel[st.qk] }, true);\n}\n\n/* ---------- ekranlar ---------- */\n\n\nfunction closed(){\n const n=Object.values(P.me.ans||{}).filter(t=>Number.isInteger(t?.a)).length;\n if(n===10)return '\u003cp>On yanıtınız da kaydedildi. Katkınız için teşekkür ederiz.\u003c/p>';\n if(!n&&P.me.me&&!P.me.me.at&&P.st?.final&&!Object.keys(P.me.ans||{}).length)return '\u003cp>Katılım kapandı. Yanıtlarınızla ilgili bir sorun varsa gözetmene bildirin.\u003c/p>';\n return '\u003cp>Kaydedilen yanıt sayısı '+n+' / 10. Bir bağlantı sorunu yaşadıysanız gözetmene bildirin.\u003c/p>';\n}\nconst optBtn = (st, i, cls, dis) => `\u003cbutton class=\"opt ${st.stamp ? 'stp ' : ''}${cls}\" data-o=\"${i}\" ${dis ? 'disabled' : ''}>\u003cspan class=\"l\">${st.type === 'tf' ? (i ? 'Y' : 'D') : LET[i]}\u003ci>${'•'.repeat(i + 1)}\u003c/i>\u003c/span>${esc(st.o[i])}\u003c/button>`;\nfunction options(st, pick, lock) {\n  const cls = i => (i === pick ? 'sel ' : '') + (lock ? 'lock' : '');\n  if (st.type !== 'poll') return st.o.map((o, i) => optBtn(st, i, cls(i), lock)).join('');\n  return `\u003cdiv class=\"ax\">OY SEÇENEKLERİ\u003c/div>\u003cdiv class=\"mx\">${st.o.map((o, i) => optBtn(st, i, cls(i), lock)).join('')}\u003c/div>`;\n}\nfunction render() {\n  clearInterval(P.tick); odak();\n\n  const st=P.st;\n  if(!P.pin||!st||!P.loaded||!P.me.me)return;\n  const top=r=>`\u003cheader>\u003cspan>${esc(P.me.me.name)}\u003c/span>\u003cspan>${r}\u003c/span>\u003c/header>`;\n  if(st.phase==='end'||st.final||st.lock){\n    app.innerHTML=top('02 / SEÇİMLER')+`\u003csection id=\"quizClosed\" role=\"status\" aria-atomic=\"true\">\u003ch1>Anket tamamlandı\u003c/h1>${closed()}\u003c/section>`;\n    return;\n  }\n  if(st.phase==='lobby'||st.phase==='pyr'){\n    app.innerHTML=`\u003cheader>\u003cspan>DERS ANKETİ\u003c/span>\u003cspan>02 / SEÇİMLER\u003c/span>\u003c/header>\u003ch1>Tercihleriniz\u003c/h1>\n      \u003cp class=\"studentName\">${esc(P.me.me.name)}\u003c/p>\u003cdiv class=\"msg welcome\" role=\"status\">Bu bölümde 10 soru var. Her soruda tek seçenek işaretleyip gönderin. İlk soru herkes için aynı anda açılacak.\u003c/div>`;\n    return;\n  }\n  const no=Number.isInteger(st.i)&&Number.isInteger(st.total)?(st.i+1)+' / '+st.total:'Anket';\n  if(st.phase==='intro'){\n    app.innerHTML=top(no)+'\u003ch1>Hazır olun\u003c/h1>\u003cdiv role=\"status\" class=\"msg\">Soru birazdan açılacak. Yanıtlarken bu ekranda kalın.\u003c/div>';\n    return;\n  }\n  const qk=st.qk,rec=saved(qk),pend=P.pending[qk],left=isLeft(qk);\n  const over=st.phase!=='question'||!!st.kap||(!st.paused&&NET.now()>=st.end);\n  if(over||left||pend!=null||rec){\n    let status;\n    if(pend!=null)status='\u003cdiv class=\"msg\" id=\"sending\">\u003cb>Yanıtınız gönderiliyor.\u003c/b>Kaydı doğrulayana kadar bu ekranda kalın.\u003c/div>';\n    else if(rec)status='\u003cdiv class=\"msg\" id=\"saved\">\u003cb>Yanıt kaydedildi.\u003c/b>\u003c/div>';\n    else if(left)status='\u003cdiv class=\"msg\" id=\"questionClosed\">\u003cb>Bu soru kapandı.\u003c/b>\u003c/div>';\n    else if(P.failed[qk])status='\u003cdiv class=\"msg\" id=\"notsaved\">\u003cb>Yanıtınız kaydedilmedi.\u003c/b>\u003c/div>';\n    else if(st.phase==='question'&&P.sel[qk]!=null)status='\u003cdiv class=\"msg\" id=\"collecting\">\u003cb>Yanıt kaydı bekleniyor.\u003c/b>Bu ekranda kalın.\u003c/div>';\n    else status='\u003cdiv class=\"msg\" id=\"questionClosed\">\u003cb>Soru kapandı.\u003c/b>Kayıtlı yanıtınız yok.\u003c/div>';\n    app.innerHTML=top(no)+'\u003csection id=\"answerStatus\" role=\"status\">'+status+'\u003c/section>';\n    return;\n  }\n  const head=top('\u003cspan class=\"tm\" id=\"tm\">\u003c/span>')+`\u003cdiv class=\"k\">Soru ${no}\u003c/div>\u003cdiv class=\"q\">${esc(st.q)}\u003c/div>`;\n  const s=P.sel[qk];\n  const body=options(st,s==null?-1:s,!!st.paused);\n  const foot=st.paused?'\u003cdiv class=\"msg\">\u003cb>Süre durduruldu.\u003c/b>Öğretim elemanının devam etmesini bekleyin.\u003c/div>':\n    `\u003cbutton class=\"btn\" id=\"send\" ${s==null?'disabled':''}>Yanıtı gönder\u003c/button>\u003cdiv class=\"k\" style=\"margin-top:10px\">${P.failed[qk]?'Yanıtınız kaydedilmedi. Yeniden gönderin.':choiceWarning?'Seçim bu sekmede korunamadı. Yenilemeden önce yanıtınızı gönderin.':'Göndermeden önce seçiminizi değiştirebilirsiniz. Sürenin son saniyesinde seçiminiz otomatik gönderilir.'}\u003c/div>`;\n  app.innerHTML = head + body + foot;\n  const tm = document.getElementById('tm'), draw = () => {\n    const l = st.kap ? 0 : st.paused ? st.rem : Math.max(0, st.end - NET.now());\n    tm.textContent = st.paused ? 'DURDU' : Math.ceil(l / 1000); tm.className = 'tm' + (st.paused ? ' pause' : l \u003c= 5000 ? ' low' : '');\n    if(!st.paused&&l>0&&l\u003c=1000&&P.sel[qk]!=null&&!P.auto[qk]&&!P.failed[qk]&&mayAnswer(qk)){\n      P.auto[qk]=1;send(qk,'ans',{a:P.sel[qk]});return;\n    }\n    if (!st.paused && l \u003c= 0 && !over && !rec) render();   /* süre doldu: ekran bir kez yenilenir */\n  };\n  P.tick = setInterval(draw, 250); draw();\n  app.querySelectorAll('.opt:not([disabled])').forEach(b => b.onclick = () => { if (!mayAnswer(qk)) return; rememberChoice(st,+b.dataset.o); render(); });\n\n  const sb = document.getElementById('send');\n  if(sb)app.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.o===s)));\n  if (sb) sb.onclick = () => P.sel[qk] != null && send(qk,'ans',{a:P.sel[qk]});\n}\n\nstart();\n})();\n\u003c/script>\u003c/body>\u003c/html>\n";
+const QUESTIONS=[{"k": "s1", "t": "mc", "p": 0, "q": "Ders materyalleri öğrenmemi destekledi.", "o": ["Kesinlikle katılmıyorum", "Katılmıyorum", "Kararsızım", "Katılıyorum", "Kesinlikle katılıyorum", "Değerlendiremiyorum"], "s": 30}, {"k": "s2", "t": "mc", "p": 0, "q": "Vaka filmleri, öğrendiğim kavramları gerçek durumlarla ilişkilendirmeme yardımcı oldu.", "o": ["Kesinlikle katılmıyorum", "Katılmıyorum", "Kararsızım", "Katılıyorum", "Kesinlikle katılıyorum", "Değerlendiremiyorum"], "s": 30}, {"k": "s3", "t": "mc", "p": 0, "q": "Dersin işleniş biçimi ilgimi canlı tuttu.", "o": ["Kesinlikle katılmıyorum", "Katılmıyorum", "Kararsızım", "Katılıyorum", "Kesinlikle katılıyorum", "Değerlendiremiyorum"], "s": 30}, {"k": "s4", "t": "mc", "p": 0, "q": "Konu anlatımlarını takip etmek benim için kolaydı.", "o": ["Kesinlikle katılmıyorum", "Katılmıyorum", "Kararsızım", "Katılıyorum", "Kesinlikle katılıyorum", "Değerlendiremiyorum"], "s": 30}, {"k": "s5", "t": "mc", "p": 0, "q": "Derste kullanılan dijital uygulamaları kolayca kullanabildim.", "o": ["Kesinlikle katılmıyorum", "Katılmıyorum", "Kararsızım", "Katılıyorum", "Kesinlikle katılıyorum", "Değerlendiremiyorum"], "s": 30}, {"k": "s6", "t": "mc", "p": 0, "q": "Öğrendiklerimi meslek hayatımda kullanabileceğimi düşünüyorum.", "o": ["Kesinlikle katılmıyorum", "Katılmıyorum", "Kararsızım", "Katılıyorum", "Kesinlikle katılıyorum", "Değerlendiremiyorum"], "s": 30}, {"k": "s7", "t": "mc", "p": 0, "q": "Derste görüşlerimi paylaşmak için yeterince fırsatım oldu.", "o": ["Kesinlikle katılmıyorum", "Katılmıyorum", "Kararsızım", "Katılıyorum", "Kesinlikle katılıyorum", "Değerlendiremiyorum"], "s": 30}, {"k": "s8", "t": "mc", "p": 0, "q": "Dersin temposunu nasıl buldunuz?", "o": ["Çok yavaş", "Biraz yavaş", "Bana uygun", "Biraz hızlı", "Çok hızlı", "Değerlendiremiyorum"], "s": 30}, {"k": "s9", "t": "mc", "p": 0, "q": "Genel olarak bu dersten ne kadar memnun kaldınız?", "o": ["Hiç memnun kalmadım", "Memnun kalmadım", "Kararsızım", "Memnun kaldım", "Çok memnun kaldım", "Değerlendiremiyorum"], "s": 30}, {"k": "s10", "t": "mc", "p": 0, "q": "Gelecek dönem en çok hangi etkinliğe yer verilmesini istersiniz?", "o": ["Vaka filmleri", "Sınıf tartışmaları", "Küçük grup çalışmaları", "Uygulamalı veri çalışmaları", "Konuk konuşmacılar", "Başka bir etkinlik veya tercihim yok"], "s": 30}];
 // Sabit sunucu örneği + monotonik zaman. Sunucudaki son teslim kuralı ayrıca geçerlidir.
 function makeExamClock(){
  let origin=null,tick=0,last=0,lastOffset=null,connected=false,hadConnection=false;
@@ -876,19 +937,15 @@ function makeExamClock(){
  return {now,sample,connection,ready:()=>origin!==null}
 }
 const examClock=makeExamClock();
-let metaNow=null, extraNow=null, lastFlow='', quizKey='',quizFinal=false, clockText='',reportReady=false,quizStop=()=>{};
-let showSummary=false;
-$('#backQuiz').onclick=()=>{showSummary=true;syncFlow()};
-function waitingForClock(){
- return !!(metaNow?.dersFinal&&metaNow.open&&!metaNow.quizPin&&metaNow.deadline==null);
-}
+let metaNow=null, extraNow=null, lastFlow='', reportReady=false,quizStop=()=>{};
+function waitingForClock(){return false}
 function normalTime(){
  return !!(examClock.ready()&&metaNow?.dersFinal&&metaNow.open&&!metaNow.quizPin&&Number.isSafeInteger(metaNow.deadline)&&metaNow.deadline>nowLocal());
 }
 function nowLocal(){return examClock.now()}
 function lateTime(){
- return examClock.ready()&&!frozen&&registered&&extraNow?.until>nowLocal()&&
-  (metaNow?.quizPin?(quizFinal&&extraNow.stage==='after'):extraNow.stage==='before');
+ return examClock.ready()&&!finalized&&registered&&extraNow?.until>nowLocal()&&
+  (!metaNow?.quizPin&&extraNow.stage==='before');
 }
 function countdown(ms){
  const n=Math.max(0,Math.ceil(ms/1000));return Math.floor(n/60)+' dk. '+String(n%60).padStart(2,'0')+' sn.';
@@ -901,68 +958,242 @@ function bindTime(){
 }
 function flowMeta(m){
  metaNow=m;room=m?.title||'';
- if(m?.quizPin&&m.quizPin!==quizKey){
-   quizKey=m.quizPin;quizFinal=false;quizStop();
-   const {D,db}=remote;
-   quizStop=D.onValue(D.ref(db,'jcp/'+quizKey+'/state/final'),s=>{quizFinal=!!s.val();document.body.classList.toggle("p4Finished",quizFinal);syncFlow()});
- }
  syncFlow();
 }
+let chosen=null,expired=false,finalized=false,workingChoice=false,choiceError='',mountedQuestion=-1,until=0,markedAt=0;
+let receivedRecord=null;
 
-window.dersStudentBridge=child=>{
- if(child!==$('#examQuiz')?.contentWindow||!registered||!quizKey||!examNotice?.rules||!examNotice?.read)throw Error('Anket oturumu açılmadı.');
- return {clockNow:nowLocal,D:remote.D,db:remote.db,uid:remote.uid,sid:session,pin:quizKey,no:registered.no,name:registered.name,notice:examNotice,ownPdf:null};
+// Oturumun başındaki sürüm kodu salt okunur. Eski ankette doğal sıra korunur.
+const surveyMode=id=>id?.startsWith('K3_')?'mixed':id?.startsWith('S3_')?'fixed':'legacy';
+const normalOrder=Object.freeze([0,1,2,3,4,5]);
+const letters='ABCDEF';
+function orderFor(record,n){return record.v===1?normalOrder:record.orders[n]}
+function layoutOK(s,id){
+ const mode=surveyMode(id);
+ if(!s||!Array.isArray(s.answers)||s.answers.length>10)return false;
+ if(mode==='legacy')return s.v===1&&!('orders' in s)&&!('letters' in s)&&!('mode' in s);
+ if(s.v!==2||s.mode!==mode||s.bank!=='DERS-10-01'||!Array.isArray(s.orders)||s.orders.length!==10||
+     !Array.isArray(s.letters)||s.letters.length!==s.answers.length)return false;
+ for(const order of s.orders){
+   if(!Array.isArray(order)||order.length!==6||new Set(order).size!==6||
+      order.some((c,i)=>!Number.isInteger(c)||c<0||c>5||(mode==='fixed'&&c!==i)))return false;
+ }
+ return s.answers.every((a,n)=>Number.isInteger(a)&&a>=0&&a<6&&s.letters[n]===letters[s.orders[n].indexOf(a)]);
+}
+
+// Dağılım kodu, sorunun özgün dizisindeki indistir. Yalnız gösterim sırası değişir.
+// Sıraları yazılı teslimle birlikte yalnız bir kez kaydet. Yenilemede sunucu kaydını kullan.
+function oneOrder(){
+ const ids=normalOrder.slice(),buf=new Uint32Array(1);
+ for(let k=ids.length;k>1;k--){
+  const cap=4294967296-4294967296%k;
+  do{crypto.getRandomValues(buf)}while(buf[0]>=cap);
+  const j=buf[0]%k;
+  [ids[k-1],ids[j]]=[ids[j],ids[k-1]];
+ }
+ return ids;
+}
+function prepareSelection(at){
+ const mode=surveyMode(session),base={v:1,writtenAt:at,startedAt:at,answers:[],times:[],auto:[]};
+ if(mode==='legacy')return base;
+ const orders=QUESTIONS.map(()=>mode==='mixed'?oneOrder():normalOrder.slice());
+ return {...base,v:2,mode,bank:'DERS-10-01',orders,letters:[]};
+}
+const validAnswer=x=>Number.isInteger(x)&&x>=0&&x<6;
+function validateSolo(data){
+ const x=data?.solo;
+ if(!layoutOK(x,session)||!Number.isSafeInteger(x.writtenAt)||!Array.isArray(x.answers)||x.answers.length>10||
+    !x.answers.every(validAnswer)||!Number.isSafeInteger(x.startedAt)||x.startedAt<x.writtenAt)throw Error('Kayıt doğrulanamadı.');
+ MintoReport.validate(data);
+ return data;
+}
+let freshItem=false;
+const selectionKey=()=>KEY+'/tercih';
+function rememberChoice(){
+ try{localStorage.setItem(selectionKey(),JSON.stringify({at:S.solo.writtenAt,n:S.solo.answers.length,chosen,until,markedAt}))}catch{}
+}
+function saveConfirmed(data){
+ S=data;freshItem=true;
+ try{draftBase=JSON.stringify(S);localStorage.setItem(KEY,draftBase);localStorage.removeItem(selectionKey())}catch{}
+}
+function hideSolo(){
+ $('#solo').hidden=true;document.body.classList.remove('choosing');
+}
+function renderSolo(){
+ if(!S.solo||window.p4Ended||tabEnded||staleDraft)return;
+ const n=S.solo.answers.length;
+ $('#solo').hidden=false;document.body.classList.add('choosing');
+ $('#work').hidden=$('#steps').hidden=$('nav').hidden=$('#receipt').hidden=$('#lobby').hidden=true;
+ $('#soloDone').hidden=true;$('#soloActions').hidden=false;$('#soloCard').hidden=n===10;
+ if(n>=10){status('10 / 10 seçim kaydedildi');if(online&&!workingChoice&&!choiceError)sendComplete();else updateChoice();return}
+ if(n!==mountedQuestion){
+  mountedQuestion=n;
+  const q=QUESTIONS[n],area=$('#soloOptions'),bars=$('#stepBars');
+  const bound=q.s*1000;
+  chosen=null;expired=false;until=S.solo.startedAt+bound;markedAt=0;
+  try{
+   const d=JSON.parse(localStorage.getItem(selectionKey()));
+   if(d?.at===S.solo.writtenAt&&d.n===n&&Number.isSafeInteger(d.until)&&d.until>=until&&d.until<=nowLocal()+bound+1500){
+    until=d.until;
+    if(validAnswer(d.chosen)&&Number.isSafeInteger(d.markedAt)&&d.markedAt<=until){chosen=d.chosen;markedAt=d.markedAt}
+   }
+  }catch{}
+  $('#soloCard').dataset.n=String(n+1);
+  put('soloNumber','Soru '+(n+1)+' / 10');put('soloQ',q.q);
+  area.replaceChildren();bars.replaceChildren();
+  QUESTIONS.forEach((_,i)=>{const b=document.createElement('i');b.className=i<n?'saved':i===n?'now':'';bars.append(b)});
+  const order=orderFor(S.solo,n);
+  $('#itemNote').hidden=S.solo.mode!=='mixed';
+  order.forEach((i,slot)=>{
+   const value=q.o[i];
+   const button=document.createElement('button'),letter=document.createElement('b');
+   button.type='button';button.dataset.choice=String(slot);letter.textContent=letters[slot];letter.setAttribute('aria-hidden','true');
+   button.setAttribute('aria-label',letters[slot]+' · '+value);
+   button.append(letter,document.createTextNode(value));
+   button.onclick=()=>{
+    if(n!==S.solo.answers.length||workingChoice||choiceError||!canChoose()||!MintoFocus.sync())return;
+    const stamp=nowLocal();if(stamp>=until){updateChoice();return}
+    chosen=i;markedAt=stamp;rememberChoice();updateChoice();
+   };
+   area.append(button);
+  });
+  if(freshItem){until=nowLocal()+bound;freshItem=false;rememberChoice()}
+  if(!$('#gmP')?.open){window.scrollTo(0,0);$('#soloQ').focus({preventScroll:true})}
+ }
+ updateChoice();
+}
+const canChoose=()=>!tabEnded&&!window.p4Ended&&!staleDraft&&!finalized&&lastFlow==='solo'&&(normalTime()||lateTime());
+function updateChoice(){
+ if(!canChoose())return;
+ const n=S.solo.answers.length,finished=n===10,seconds=Math.max(0,Math.ceil((until-nowLocal())/1000));
+ const timedOut=!finished&&seconds===0;
+ expired=timedOut&&chosen===null;
+ const ready=online&&!workingChoice&&!choiceError;
+ const set=(id,t)=>{if($('#'+id).textContent!==t)put(id,t)};
+ if(!finished){
+  set('soloTime',seconds+' sn');$('#soloTime').classList.toggle('urgent',seconds<=7);
+  const msg=!online?'Çevrimdışı · Bağlantı bekleniyor':n?('Katılımcı '+S.no.slice(-5)+'  ·  '+n+' seçim kaydedildi'):'Yazılı görüşleriniz kaydedildi.';
+  if($('#status').textContent!==msg)status(msg,!online);
+  for(const b of $('#soloOptions').children){
+   const selected=String(orderFor(S.solo,n)[Number(b.dataset.choice)]===chosen);
+   if(b.getAttribute('aria-pressed')!==selected)b.setAttribute('aria-pressed',selected);
+   b.disabled=workingChoice||timedOut||!!choiceError;
+  }
+ }
+ const send=$('#soloSend'),retry=$('#soloRetry');
+ send.hidden=finished||expired||!!choiceError;
+ send.disabled=!ready||chosen===null||timedOut;
+ set('soloSend',workingChoice?'Kaydediliyor…':n===9?'Yanıtı gönder ve bitir':'Yanıtı gönder');
+ retry.hidden=workingChoice||!(expired||choiceError);
+ retry.disabled=!online||workingChoice;
+ set('soloRetry',choiceError?'Kaydı yeniden dene':'Bu soruya devam et');
+ let hint=choiceError||(workingChoice?(!online?'Bağlantı bekleniyor. Bu sayfayı açık tutun.':'Sunucu onayı bekleniyor…'):
+   !online?'Bağlantı kesildi. Seçiminiz bu ekranda korunuyor.':
+   expired?'Süre doldu. Yanıt vermeden geçemezsiniz. Aynı soru için yeniden 30 saniye alabilirsiniz.':
+   'Süre bitince işaretli seçeneğiniz gönderilir. Gönderdiğiniz yanıta geri dönemezsiniz.');
+ set('soloHint',hint);$('#soloHint').classList.toggle('issue',!!choiceError||expired||!online);
+ if(ready&&finished){sendComplete();return}
+ if(ready&&timedOut&&chosen!==null)sendChoice(true);
+}
+async function sendChoice(automatic=false){
+ if(!canChoose()||!online||workingChoice||!validAnswer(chosen)||!S.solo||S.solo.answers.length>=10)return;
+ if(!automatic&&!MintoFocus.sync())return;
+ const x=S.solo;
+ if(markedAt>until||(!automatic&&nowLocal()>=until))return;
+ workingChoice=true;choiceError='';updateChoice();
+ const at=Math.max(x.startedAt,nowLocal());
+ const slot=orderFor(x,x.answers.length).indexOf(chosen);
+ const detail=x.v===2?{letters:[...x.letters,letters[slot]]}:{};
+ const data={...S,solo:{...x,...detail,answers:[...x.answers,chosen],startedAt:at,times:[...(x.times||[]),at],auto:[...(x.auto||[]),automatic]}};
+ try{
+  await remote.p4.checkpoint(JSON.stringify(validateSolo(data)));
+  if(tabEnded||window.p4Ended)return;
+  saveConfirmed(data);workingChoice=false;chosen=null;
+  if(lastFlow==='solo')renderSolo();
+ }catch{
+  workingChoice=false;choiceError='Seçiminiz henüz doğrulanmadı. Aynı seçimi tekrar kaydetmeyi deneyin.';updateChoice();
+ }
+}
+async function sendComplete(){
+ if(!canChoose()||!online||workingChoice||S.solo.answers.length!==10)return;
+ workingChoice=true;choiceError='';updateChoice();
+ const body=JSON.stringify(validateSolo(S));
+ try{
+  let rec;
+  try{rec=await remote.send(body)}catch{rec=await remote.previous()}
+  if(!rec||rec.body!==body)throw Error();
+  finish(rec);
+ }catch{choiceError='On seçiminiz saklandı. Son teslim onayını almak için yeniden deneyin.'}
+ finally{workingChoice=false;updateChoice()}
+}
+function finish(rec){
+ if(window.p4Ended||tabEnded)return;
+ const data=validateSolo(JSON.parse(rec.body));
+ if(!registered||!Number.isSafeInteger(rec.submitted)||rec.studentNo!==registered.no||data.no!==registered.no||data.ad!==registered.name||data.solo.answers.length!==10)throw Error();
+ clearTimeout(saveT);frozen=true;S=data;finalized=true;receivedRecord=rec;
+ try{localStorage.removeItem(KEY);localStorage.removeItem(selectionKey())}catch{}
+ lastFlow='done';
+ $('#work').hidden=$('nav').hidden=$('#steps').hidden=$('#receipt').hidden=$('#lobby').hidden=$('#soloCard').hidden=$('#soloHint').hidden=$('#soloActions').hidden=$('#pauseReport').hidden=true;
+ $('#solo').hidden=$('#soloDone').hidden=false;
+ document.body.classList.remove('choosing');
+ status(registered.name+' · Teslim alındı');
+ put('soloProof',new Date(rec.submitted).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' · '+registered.name);
+ const swap=$('#p4Swap');if(swap){swap.hidden=false;$('#soloDone').after(swap)}
+ if(!$('#gmP')?.open)window.scrollTo(0,0);
+ MintoFocus.sync();
+}
+$('#soloSend').onclick=()=>sendChoice();
+$('#soloRetry').onclick=()=>{
+ if(!canChoose()||workingChoice||!online||!MintoFocus.sync())return;
+ if(choiceError){
+  choiceError='';
+  if(S.solo.answers.length===10)sendComplete();else sendChoice(nowLocal()>=until);
+ }else if(expired){
+  until=nowLocal()+QUESTIONS[S.solo.answers.length].s*1000;
+  expired=false;chosen=null;rememberChoice();updateChoice();
+ }
 };
+setInterval(()=>{if(lastFlow==='solo')updateChoice()},200);
 function syncFlow(){
- if(window.p4Ended)return;
- if(!remote||!reportReady)return;
- if(!examClock.ready()){put('wait','Anket süresi doğrulanıyor. Bağlantınızı kontrol edin.');return}
- const late=lateTime(),awaitClock=waitingForClock(),entryOpen=awaitClock||normalTime();
- sessionOpen=!!(normalTime()||late);
- const post=!!(quizFinal&&extraNow?.stage==='after'&&frozen&&!deliveryIssue&&!showSummary);
- const next=post?'postReceipt':!registered?'entry':metaNow?.quizPin&&!late&&!pending?'quiz':frozen?'receipt':sessionOpen?'writing':awaitClock?'waiting':'paused';
- const end=late?extraNow.until:metaNow?.deadline;
- const left=next==='writing'&&end?(late?'Ek teslim · ':'Kalan süre · ')+countdown(end-nowLocal()):'';
-
- if(left!==clockText){clockText=left;put('leftTime',left);$('#leftTime').hidden=!left}
- if(next===lastFlow){if(next==='entry'&&entryOpen!==!$('#rosterGate').hidden)lastFlow='';else return}
- const last=lastFlow;lastFlow=next;
- if(last==='writing'&&!frozen){clearTimeout(saveT);persist();$('#ack').checked=false}
+ if(window.p4Ended||tabEnded||!remote||!reportReady||finalized)return;
+ if(!examClock.ready()){put('wait','Anket saati doğrulanıyor.');return}
+ if(metaNow?.deadline!==4102444800000||metaNow?.quizPin){
+   sessionOpen=false;
+   if(lastFlow!=='old'){
+    lastFlow='old';hideSolo();$('#work').hidden=$('nav').hidden=$('#steps').hidden=$('#rosterGate').hidden=true;
+    $('#lobby').hidden=false;put('question','Güncel anket bağlantısı gerekli');
+    status('Bu bağlantı bağımsız ankete ait değil.');
+    put('wait','Önceki kayıtlar korunuyor. Öğretim elemanınızın paylaştığı yeni anket kodunu kullanın.');
+   }
+   return;
+ }
+ sessionOpen=!!(normalTime()||lateTime());
+ const next=!registered?'entry':!sessionOpen?'paused':S.solo?'solo':'writing';
+ if(next===lastFlow){if(next==='entry'&&(normalTime()!==!$('#rosterGate').hidden))lastFlow='';else return}
+ if(lastFlow==='writing'&&!frozen){clearTimeout(saveT);persist();$('#ack').checked=false}
+ lastFlow=next;
  const writing=next==='writing';
  $('#work').hidden=$('nav').hidden=$('#steps').hidden=!writing;
- $('#receipt').hidden=deliveryIssue||(next!=='receipt'&&next!=='postReceipt');
- $('#deliveryIssue').hidden=!deliveryIssue||next!=='receipt';
- $('#backQuiz').hidden=!post;
- if(post)put('sentHint','Ek tesliminiz kaydedildi. İkinci bölüme dönebilirsiniz.');
- $('#pauseReport').hidden=next!=='paused';
- $('#waitingStart').hidden=next!=='waiting';
- $('#rosterGate').hidden=true;$('#lobby').hidden=true;
- if(next!=='quiz'){
-  $('#examQuiz')?.remove();document.body.classList.remove('inQuiz');
- }
+ $('#receipt').hidden=true;$('#deliveryIssue').hidden=true;
+ $('#pauseReport').hidden=next!=='paused';$('#rosterGate').hidden=true;$('#lobby').hidden=true;
+ const swap=$('#p4Swap');if(swap)swap.hidden=next==='solo';
+ if(next!=='solo')hideSolo();
  if(next==='entry'){
-  const entry=$('#rosterGate'),eligible=entryOpen&&!!remote.roster;
+  const entry=$('#rosterGate'),eligible=normalTime()&&!!remote.roster;
   $('#lobby').hidden=eligible;entry.hidden=!eligible;
   if(!eligible)entry.replaceChildren();
   if(eligible&&!entry.childElementCount)window.dersCheck(entry,remote.roster,acceptPerson);
-  if(metaNow&&!eligible)put('wait',metaNow.quizPin?'İkinci bölüm açıldı. Ankete başladığınız tarayıcıyı kullanın.':'Teslim açık değil. Gözetmene başvurun veya açılmasını bekleyin.');
- }else if(writing){
-  $('#ack').checked=false;go(S.step||0);updWC();refresh();
- }else if(next==='paused'){
-  put('pauseHint',failed||!draftReady?'Sayfayı kapatmayın. Bu tarayıcıda taslak kaydı doğrulanamadı.':'Taslağınız bu tarayıcıda korunuyor. Bu ekranı açık tutun.');
- }else if(next==='quiz'){
-  put('status','İkinci bölüm açılıyor…');
-  const f=document.createElement('iframe');f.id='examQuiz';f.title='Ders değerlendirme anketi · İkinci bölüm';
-  f.srcdoc=studentPage;document.body.classList.add('inQuiz');document.body.append(f);f.focus();
+  if(!eligible)put('wait','Anket katılıma kapalı. Öğretim elemanınızdan güncel bağlantıyı isteyin.');
+ }else if(writing){$('#ack').checked=false;go();updWC();refresh()}
+ else if(next==='paused'){
+  status('Anket kapalı');put('pauseHint','Önceden kaydedilmiş yanıtlarınız korunur. Yeni yanıt girişi şu anda kapalı.');
+ }else if(next==='solo'){
+  frozen=true;renderSolo();
  }
- if(!frozen&&next!=='quiz')refresh();
- if(next==='paused')status('Görüş gönderimi kapalı');
  MintoFocus.sync();
 }
 setInterval(syncFlow,500);
 let acceptPerson;
-
-
 const waitText='Öğretim elemanınız teslimi açtığında bu sayfa kendiliğinden güncellenecek.';
 $('#retry').onclick=()=>location.reload();
 function problem(txt){
@@ -975,7 +1206,7 @@ function put(id,v){$('#'+id).textContent=v??''}
 function status(t,bad=false){put('status',t);$('#status').classList.toggle('bad',bad)}
 function refresh(){
 
-  if(frozen||lastFlow==='quiz'||lastFlow==='paused')return;
+  if(frozen||['old','solo','paused','done'].includes(lastFlow))return;
   const ack=$('#ack').checked;
   $('#send').disabled=staleDraft||tabEnded||pending||!sessionOpen||!online||!ack||MintoReport.review(S).kind!=='complete';
   $('#send').textContent=pending?'Kayıt onayı bekleniyor…':'Görüşlerimi gönder';
@@ -986,55 +1217,13 @@ function refresh(){
     put('wait',!online?'İnternet bağlantısı bekleniyor. Bağlantınız kesildiyse tekrar deneyebilirsiniz.':metaNow?.quizPin?'İkinci bölüm açıldı. Ankete başladığınız tarayıcıyı kullanın.':metaNow&&!sessionOpen?'Teslim açık değil. Gözetmene başvurun veya açılmasını bekleyin.':waitText);
     $('#retry').hidden=online;
   }
-  put('message',staleDraft?$('#draftAlert').textContent:pending?'Onay gelene kadar sayfayı açık tutun.':errorMsg||(!online?'Bağlantı kurulunca tekrar deneyin.':!sessionOpen?'Oturum şu anda teslim almıyor. Gözetmene başvurun.':'İkinci bölüme geçmek için görüşlerinizi gönderin ve sayfayı açık tutun.'));
+  put('message',staleDraft?$('#draftAlert').textContent:pending?'Onay gelene kadar sayfayı açık tutun.':errorMsg||(!online?'Bağlantı kurulunca tekrar deneyin.':!sessionOpen?'Oturum şu anda teslim almıyor. Gözetmene başvurun.':'Gönderince 10 soru açılır. Her soru için 30 saniyeniz var.'));
 }
 function populate(){
  document.title=VAKA.name;
  put('title',VAKA.name);
  $('#steps').innerHTML='<span>1 · Yazılı görüşler</span><span>2 · Değerlendirme</span>';
  $('#steps').hidden=true;
-}
-function reportContent(raw){
- const draft=MintoReport.restore(raw);
- delete draft.step;delete draft.gi;
- return JSON.stringify(draft);
-}
-function localReportDiffers(body){
- try{
-  const raw=localStorage.getItem(KEY);
-  return raw!==null&&reportContent(raw)!==reportContent(body);
- }catch{return true}
-}
-function clearMatchingDraft(body){
- if(tabEnded||staleDraft)return;
- try{
-  const raw=localStorage.getItem(KEY);
-  if(raw!==null&&reportContent(raw)===reportContent(body))localStorage.removeItem(KEY);
- }catch{} // Okunamayan veya farklı içerikteki taslağı silme.
-}
-function receipt(record,expectedBody=null){
- if(tabEnded||!registered||!record||!Number.isSafeInteger(record.submitted)||record.submitted<=0||typeof record.body!=='string')throw Error('Onay okunamadı');
- const done=MintoReport.read(record.body);
- if(done.no!==registered.no||done.ad!==registered.name||
-   (!DEMO&&(record.studentNo!==registered.no||record.fullName!==registered.name)))throw Error('Teslim sahibi doğrulanamadı.');
- clearTimeout(saveT);
- // Önceki başarılı yazma, farklı bir son gönderimin onayı sayılamaz.
- if((expectedBody!==null&&record.body!==expectedBody)||(expectedBody===null&&localReportDiffers(record.body))){
-   deliveryIssue=true;frozen=true;
-   $('#work').hidden=$('nav').hidden=$('#steps').hidden=$('#lobby').hidden=$('#receipt').hidden=true;
-   status('Son taslağın teslimi doğrulanamadı.',true);
-   put('deliveryIssue','Bu oturumda daha önce kaydedilmiş bir görüş kaydı var. Son taslağınız için teslim onayı alınamadı. Taslak silinmedi. Bu sekmeyi açık tutup gözetmene bildirin.');
-   $('#deliveryIssue').hidden=false;
-   window.scrollTo(0,0);syncFlow();return
- }
- frozen=true;clearMatchingDraft(record.body);S=done;
- $('#work').hidden=$('nav').hidden=$('#steps').hidden=true;
- $('#work').inert=false;$('#lobby').hidden=true;$('#receipt').hidden=false;
- $('#sentHint').hidden=false;
- put('received','Yazılı görüşleriniz alındı.');
- status('İlk bölüm tamamlandı');
- put('proof','Kayıt zamanı '+new Date(record.submitted).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' · Rumuz '+S.no);
- window.scrollTo(0,0);syncFlow();
 }
 function canSubmit(){
  return !tabEnded&&!staleDraft&&registered&&S.no===registered.no&&S.ad===registered.name&&examNotice?.read&&examNotice.rules&&!pending&&!frozen&&remote&&online&&lastFlow==='writing'&&(normalTime()||lateTime())&&$('#ack').checked&&MintoReport.review(S).kind==='complete';
@@ -1044,27 +1233,23 @@ $('#ack').onchange=()=>{errorMsg='';refresh()};
 $('#send').onclick=submitReport;
 async function submitReport(){
  if(!canSubmit()||!MintoFocus.sync()){syncFlow();return}
- let body;
- try{
-  const clean=MintoReport.validate(S),state=MintoReport.review(clean);
-  const submission={version:'DRS-T1',kind:state.kind,confirmed:false,at:nowLocal()};
-  body=JSON.stringify({...clean,notice:examNotice,submission});MintoReport.read(body);
- }catch(e){errorMsg=e.message;refresh();return}
- if(!canSubmit()||!MintoFocus.sync()){syncFlow();return}
-
- persist();if(!canSubmit()){refresh();return}
+ clearTimeout(saveT);persist();if(!canSubmit())return;
+ const at=nowLocal();
+ const data={...MintoReport.validate(S),notice:examNotice,submission:{version:'DRS-T1',kind:'complete',confirmed:false,at},solo:prepareSelection(at)};
  pending=true;errorMsg='';refresh();
  for(const el of [$('#work'),$('nav'),$('#steps')])el.inert=true;
- try{receipt(await remote.send(body),body)}
- catch{
-   try{const prev=await remote.previous();if(prev){receipt(prev,body);return}}catch{}
-   errorMsg='Teslim onaylanmadı. Bağlantıyı ve oturumun açık olduğunu kontrol edin. Taslağınızı koruyarak yeniden deneyebilirsiniz.';
+ try{
+  await remote.p4.checkpoint(JSON.stringify(data));
+  if(tabEnded||window.p4Ended)return;
+  frozen=true;saveConfirmed(data);
+ }catch{
+  errorMsg='Yazılı görüşlerinizin kaydı henüz doğrulanmadı. Bağlantınızı kontrol edip yeniden deneyin.';
  }finally{
-   pending=false;for(const el of [$('#work'),$('nav'),$('#steps')])el.inert=false;
-   refresh();syncFlow();MintoFocus.sync()
+  pending=false;for(const el of [$('#work'),$('nav'),$('#steps')])el.inert=false;
+  refresh();syncFlow();MintoFocus.sync();
  }
 }
-window.addEventListener('beforeunload',e=>{if(pending&&!frozen){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(pending||workingChoice){e.preventDefault();e.returnValue=''}});
 async function start(){
  if(!examNotice?.read||!examNotice.rules)return;
  populate();
@@ -1092,20 +1277,31 @@ async function start(){
     put('wait','Bu tarayıcıda önceki sürüme ait bir görüş kaydı var. Kaydınız korunuyor. Devam etmeden önce gözetmene başvurun.');
     return
   }
-  if(prev){clearTimeout(warn);receipt(prev);window.ogrenciMesaj?.({D:remote.D,db:remote.db,uid:remote.uid,sid:session,ad:registered.name});}
+  if(prev){
+   clearTimeout(warn);
+   const old=JSON.parse(prev.body);
+   if(!old.solo){status('Önceki anket kaydınız korunuyor.');put('wait','Yeni anket için güncel bağlantıyı kullanın.');return}
+   finish(prev);return
+  }
   const entry=$('#rosterGate');
   acceptPerson=async function(person){
    if(frozen)throw Error('Görüşler kaydedildi.');
    try{
     const cloud=await remote.p4?.restore();
     let raw=localStorage.getItem(KEY);
-    if(cloud&&(raw===null||cloud.other)){
+    if(cloud&&JSON.parse(cloud.body)?.solo){
+     const prior=validateSolo(JSON.parse(cloud.body));
+     if(prior.no!==person.no||prior.ad!==person.name)throw Error('Rumuz uyuşmuyor.');
+     S=prior;frozen=true;raw=cloud.body;
+     try{localStorage.setItem(KEY,raw)}catch{}
+    }else if(cloud&&(raw===null||cloud.other)){
      const d=MintoReport.restore(cloud.body);
      if(d.no!==person.no||d.ad!==person.name)throw Error('Kaydedilmiş taslak farklı.');
      raw=cloud.body;localStorage.setItem(KEY,raw);
     }
     draftBase=raw;
-    if(raw!==null){
+    if(!frozen&&raw!==null){
+     if(JSON.parse(raw)?.solo)throw Error('Sunucu kaydı bekleniyor.');
      const draft=MintoReport.restore(raw);
      if((!draft.no||draft.no===person.no)&&(!draft.ad||draft.ad===person.name))S=draft;
      else throw Error('Taslak farklı bir kayda ait.');
@@ -1113,7 +1309,7 @@ async function start(){
     draftReady=true;
    }catch{
     draftReady=false;
-    put('store','Eski taslak korunuyor. Yeni metin bu sekmede kalır. Otomatik kaydı açmak için önce mevcut taslağı kontrol edin.');
+    problem('Taslağınız doğrulanamadı. Bağlantınızı kontrol ederek aynı tarayıcıdan yeniden deneyin.');entry.hidden=true;$('#lobby').hidden=false;$('#retry').hidden=false;return;
    }
    registered=Object.freeze({...person});S.ad=registered.name;S.no=registered.no;window.ogrenciMesaj?.({D:remote.D,db:remote.db,uid:remote.uid,sid:session,ad:registered.name});
    document.querySelectorAll('[data-f]').forEach(el=>el.value=S[el.dataset.f]||'');
@@ -1121,7 +1317,7 @@ async function start(){
    $('#lobby').hidden=true;
    lastFlow='';syncFlow();
   };
-  if(registered&&!prev)await acceptPerson(registered);
+  if(registered&&!prev){await acceptPerson(registered);if(!draftReady){clearTimeout(warn);return}}
   bindTime();
   stopNet=remote.connected(value=>{examClock.connection(value);online=value;syncFlow();refresh();if(value)remote.p4?.flush()});
   stopMeta=remote.meta(meta=>{
@@ -1172,7 +1368,7 @@ const MintoFocus=(()=>{
    return false;
  }
  function reason(){
-   if(work.hidden||frozen||!KEY)return '';
+   if((work.hidden||frozen)&&lastFlow!=='solo'||!KEY)return '';
    if(document.hidden||blurred||!document.hasFocus())return 'Başka bir pencere etkin';
    if(small())return 'Pencere çok küçük';
    return '';
@@ -1189,12 +1385,12 @@ const MintoFocus=(()=>{
    blocked=next;
    cover.hidden=!next;
    if(next)document.querySelector('#why').textContent=why;
-   for(const el of [work,document.querySelector('nav'),document.querySelector('#steps')])el.inert=blocked||pending;
+   for(const el of [work,document.querySelector('#solo'),document.querySelector('nav'),document.querySelector('#steps')])el.inert=blocked||pending;
    if(!next&&wasEditing&&!pending){wasEditing=false;if(previous)document.getElementById(previous)?.scrollIntoView({block:'center',behavior:'instant'})}
    return !next;
  }
  function capture(e){
-   if(!work.hidden&&!frozen&&!pending&&(!sync()||cover.contains(e.target))){
+   if((!work.hidden&&!frozen||lastFlow==='solo')&&!pending&&(!sync()||cover.contains(e.target))){
       if(e.type==='pointerdown'&&document.hasFocus()&&!document.hidden){blurred=false;sync()}
       e.preventDefault();e.stopImmediatePropagation();
    }
