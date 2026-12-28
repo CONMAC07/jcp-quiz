@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#18364B">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<title>Ders Değerlendirme ve Beklenti Anketi</title>
+<title>Ders Değerlendirme ve Beklenti Anketi · V4</title>
 <style>
 :root{--navy:#18364B;--teal:#087E83;--light:#DCE9EC;--bg:#F4F7F8;--ink:#14232F;--gray:#5B6B78;--line:#C9D5DB;--red:#B8322A;--orange:#C9661A;--purple:#6B5B95;--ok:#1E7F4F;
 --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif}
@@ -155,10 +155,10 @@ textarea,input{scroll-margin-top:145px;scroll-margin-bottom:105px}
 #examNotice label{scroll-margin-top:6em}
 @media(max-width:420px){#examNotice label{font-size:15px}}
 </style>
-</head>
+<style>body.v4held #status{display:none!important}body.v4held #work,body.v4held #solo,body.v4held nav{opacity:.48;pointer-events:none}body.v4held #p4Banner{font-weight:650}#p4Banner{box-sizing:border-box;border-radius:8px;font-size:16px}#draftAlert:not([hidden]){border-radius:8px}</style></head>
 <body>
 <header>
-<div class="t" id="title">Ders Değerlendirme ve Beklenti Anketi</div>
+<div style="font-size:12px;letter-spacing:.08em;color:#c8eff0;margin-bottom:4px">DERS ANKETİ · V4</div><div class="t" id="title">Ders Değerlendirme ve Beklenti Anketi</div>
   <div class="s">Ekonomi ve Finansta Vaka Analizi</div>
   <div class="steps" id="steps" hidden></div>
 </header>
@@ -166,8 +166,8 @@ textarea,input{scroll-margin-top:145px;scroll-margin-bottom:105px}
 
 <div id="status" tabindex="-1" hidden role="status" aria-live="polite">Oturum kontrol ediliyor…</div>
 <main>
-<article id="examNotice" lang="tr" aria-labelledby="noticeTitle" data-version="DRS-F3">
-  <div class="kvCap"><span>4 yazılı görüş · 10 seçim</span><span>KVKK · DRS-F3</span></div>
+<article id="examNotice" lang="tr" aria-labelledby="noticeTitle" data-version="DRS-F4">
+  <div class="kvCap"><span>4 yazılı görüş · 10 seçim</span><span>KVKK · DRS-F4</span></div>
   <h1 id="noticeTitle">Katılım ve kişisel veriler hakkında</h1>
   <p><strong>Burdur Mehmet Akif Ersoy Üniversitesi</strong><br><span class="kvDept">Bucak İşletme Fakültesi · Ekonomi ve Finans Bölümü</span></p>
   <p>Bu dersin hangi yönleri işinize yaradı? Gelecek dönem için önerilerinizi öğrenmek istiyoruz. İki bölümü aynı sayfada kendi hızınızda tamamlayabilirsiniz. Yanıtlarınız notunuzu etkilemez.</p>
@@ -179,7 +179,7 @@ textarea,input{scroll-margin-top:145px;scroll-margin-bottom:105px}
   </ul>
   <p>Taslak bu tarayıcıda ve sunucuda saklanır. Öğretim elemanı yanıtlarınızı rumuzunuzla görebilir. Kendinize veya başkasına ait kişisel bilgi yazmayın.</p>
   <p>Haklarınız hakkında bilgi için üniversitemizin <a href="https://mehmetakif.edu.tr/tr/content/12096" target="_blank" rel="noopener noreferrer">KVKK Aydınlatma Metni</a> sayfasını inceleyebilirsiniz.</p>
-  <div class="kvNote"><h2>Kendi telefonunuzdan katılın</h2>Şıkların sırası katılımcıya ve soruya göre değişebilir. Her seçim için 30 saniyeniz var. Süre dolarsa işaretlediğiniz yanıt gönderilir. Seçiminiz yoksa aynı sorunun süresini yenileyebilirsiniz. İki bölüm boyunca bu sayfada kalın. Ekran bölündüğünde veya başka bir uygulamaya geçtiğinizde yanıt girişi durabilir.</div>
+  <div class="kvNote"><h2>Kendi telefonunuzdan katılın</h2>Bu teknik provada kilit etkinse ekrandan ayrılmanız anketi kilitleyebilir. İnternet kesilirse aynı sekmede bekleyin. Şıkların sırası katılımcıya ve soruya göre değişebilir. Her seçim için 30 saniyeniz var. Süre dolarsa işaretlediğiniz yanıt gönderilir. Seçiminiz yoksa aynı sorunun süresini yenileyebilirsiniz. İki bölüm boyunca bu sayfada kalın. Ekran bölündüğünde veya başka bir uygulamaya geçtiğinizde yanıt girişi durabilir.</div>
   <form id="kvForm" autocomplete="off">
     <label for="kvRead"><input type="checkbox" id="kvRead" required autocomplete="off"><span>Kişisel verilerimin işlenmesine ilişkin aydınlatma metnini okudum ve bilgilendirildim.</span></label>
     <label for="kvRules"><input type="checkbox" id="kvRules" required autocomplete="off"><span>Katılım bilgilerini okudum. Anketi bir kez, kendi görüşlerimle dolduracağım.</span></label>
@@ -228,6 +228,7 @@ window.setupExamNotice = function(launch) {
 </style>
 <div id="leftTime" hidden></div>
 <div class="card" id="draftAlert" role="alert" hidden></div>
+<button type="button" class="btn sec" id="draftRetry" hidden>Taslak kaydını yeniden dene</button>
 <div class="card" id="deliveryIssue" role="alert" hidden></div>
 <article id="pauseReport" class="card navy" hidden><h2>Anket kapalı</h2><p id="pauseHint"></p></article>
 <style>
@@ -434,7 +435,7 @@ function dersDb(D){
  const ref=(db,p)=>{
   if(typeof p!=='string'||p.startsWith('/')||p.includes('..'))throw Error('Adres doğrulanamadı.');
   if(p==='.info/connected'||p==='.info/serverTimeOffset')return D.ref(db,p);
-  if(!/^(minto|dersFinalCheck|p4|jcp|gorevli|haber)\//.test(p))throw Error('Bu alan anketin dışında.');
+  if(!/^(minto|dersFinalCheck|p4|jcp|gorevli|haber|iz4|gizle4)\//.test(p))throw Error('Bu alan anketin dışında.');
   return D.ref(db,'ders5/'+p);
  };
  return Object.freeze({...D,ref});
@@ -450,6 +451,7 @@ function dersDb(D){
   active?.stop();
   const head=document.querySelector('body>header');
   if(!head)return;
+  let erased={},globalErase={};
   const key='ders.mesaj.gizli/'+sid+'/'+uid,ref=k=>D.ref(db,'haber/'+sid+'/'+k);
   const on=[],seenSince=new Map(),acks=new Set(),els=new Map();
   let gone=false,mode='off',connected=false,sending=false,hidden=new Set(),inbox={},all={},rows=[];
@@ -530,7 +532,7 @@ function dersDb(D){
     for(const [id,m] of Object.entries(items)){
      if(!m||typeof m.text!=='string'||!Number.isFinite(m.at)||!(group?m.from==='all':['student','staff'].includes(m.from)))continue;
      const k=(group?'all/':'inbox/'+uid+'/')+id;
-     if(hidden.has(k))continue;
+     if(hidden.has(k)||(group?globalErase:erased)[id]===true)continue;
      set.push({k,m,group,me:m.from==='student',read:group?m.read?.[uid]===true:m.seen===true});
     }
    }
@@ -636,6 +638,10 @@ function dersDb(D){
   }
   active={uid,sid,stop};
   listen(D.ref(db,'.info/connected'),v=>connected=v===true);
+  if(/^[KS]4_/.test(sid)){
+    listen(D.ref(db,'gizle4/'+sid+'/inbox/'+uid),x=>erased=x||{});
+    listen(D.ref(db,'gizle4/'+sid+'/all'),x=>globalErase=x||{});
+  }
   listen(ref('mode'),v=>mode=['open','announce'].includes(v)?v:'off');
   listen(ref('inbox/'+uid),v=>inbox=v||{});
   listen(ref('all'),v=>all=v||{});
@@ -675,7 +681,7 @@ const MintoReport=(()=>{
  }
  function validate(s){
    const clean=fields(s);
-   if(!/^\d{10}$/.test(clean.no)||!clean.ad.trim())throw Error('Rumuz doğrulanamadı.');
+   if(!/^9\d{9}$/.test(clean.no)||!clean.ad.trim())throw Error('Rumuz doğrulanamadı.');
    if(review(clean).kind!=='complete')throw Error('Dört görüşü de yazın.');
    return clean
  }
@@ -725,7 +731,7 @@ async function p4Student(D,db,id,device){
  let stopped=false,syncing=false,next=null,acked=null,version=0,priorDevice=null;
  function stop(txt){
   if(stopped)return;
-  stopped=true;next=null;window.p4Ended=true;
+  stopped=true;next=null;window.p4Ended=true;resumeNotice.clear();
   stopNet?.();stopMeta?.();quizStop?.();
 
   if(typeof tabEnded!=='undefined'){tabEnded=true;clearTimeout(saveT);releaseTab?.()}
@@ -744,7 +750,7 @@ async function p4Student(D,db,id,device){
   const btn=view.querySelector('#p4Ask'),out=view.querySelector('#p4Answer');
   btn.onclick=async()=>{
    const no=view.querySelector('#p4No').value.trim(),reason=view.querySelector('#p4Why').value;
-   if(!/^\d{10}$/.test(no)){out.textContent='On haneli rumuzu yazın.';return}
+   if(!/^9\d{9}$/.test(no)){out.textContent='On haneli rumuzu yazın.';return}
    if(!online){out.textContent='Bağlantı bekleniyor.';return}
    const token=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
    btn.disabled=true;
@@ -756,44 +762,96 @@ async function p4Student(D,db,id,device){
   };
  }
  const tell=txt=>{const n=document.getElementById('p4Sync');if(n&&!stopped)n.textContent=txt};
- let chain=Promise.resolve();
- async function write(body){
-   if(stopped||tabEnded||staleDraft)throw Error('Bu cihazda kayıt yapılamıyor.');
+ // Yazılı görüşler birleştirilir. Aşama geçişleri aynı sıradan tek tek geçer.
+ let chain=Promise.resolve(),retryTimer=null,attempt=0,flight=null;
+ const active=()=>!stopped&&!tabEnded&&!staleDraft&&!finalized;
+ const writing=()=>active()&&!pending&&!frozen&&draftReady;
+ const allowed=()=>online&&(normalTime()||lateTime());
+ const baseline=()=>({rev:version,base:acked,flight});
+ function cancelRetry(){clearTimeout(retryTimer);retryTimer=null}
+ function retryLater(){
+   if(retryTimer!==null||!writing()||!online||attempt>=3)return;
+   retryTimer=setTimeout(()=>{retryTimer=null;flush()},[1200,3200,8000][attempt++]);
+ }
+ async function restore(){
+   const d=(await D.get(draft)).val();
+   if(!d)return null;
+   if(!Number.isSafeInteger(d.rev)||d.rev<1||typeof d.body!=='string'||!d.device)throw Error('Taslak geçersiz.');
+   version=d.rev;acked=d.body;priorDevice=d.device;
+   return {body:d.body,other:priorDevice!==device,rev:version};
+ }
+ function assertCurrent(){
+   if(!active()||!remote.sameUser()||localChanged()){
+    if(active())markStale();
+    throw Error('Kayıt yetkisi değişti.');
+   }
+ }
+ async function write(body,checkpoint){
+   assertCurrent();
+   if(!checkpoint&&!writing())return;
+   if(!cloudOK||!allowed())throw Error('Sunucu kaydı bekleniyor.');
    if(body===acked)return;
-   if(!online||!(normalTime()||lateTime()))throw Error('Anket şu anda yanıt almıyor.');
    const rev=version+1;
-   tell('Taslak eşitleniyor…');
+   if(!checkpoint){
+     flight=body;persist(false);
+     assertCurrent();tell('Taslak sunucuya kaydediliyor…');
+   }
    try{
      await D.set(draft,{body,device,rev,at:D.serverTimestamp()});
    }catch(err){
-     if(!online)throw err;
+     if(!active()||!online)throw err;
      const d=(await D.get(draft)).val();
      if(!d||d.body!==body||d.rev!==rev||d.device!==device){
        if(d?.rev>version)markStale();
        throw err;
      }
-   }
-   version=rev;acked=body;tell('Taslak sunucuda · sürüm '+rev);
+   }finally{flight=null}
+   version=rev;acked=body;priorDevice=device;
+   assertCurrent();
  }
- function queued(body){
-   const job=chain.then(()=>write(body));
-   chain=job.catch(()=>{tell('Taslak doğrulanamadı. Sayfayı açık tutun.')});
+ function queued(body,checkpoint=false){
+   const job=chain.then(()=>write(body,checkpoint));
+   chain=job.catch(()=>{});
    return job;
  }
- function flush(){
-   if(!next||frozen||tabEnded||stopped||staleDraft)return;
-   if(!online){tell('Çevrimdışı · Son taslak bu tarayıcıda.');return}
-   if(!normalTime()&&!lateTime())return;
-   const body=next;next=null;
-   queued(body).catch(()=>{if(!next&&!pending&&!frozen&&body===draftBase)next=body});
+ async function flush(){
+   if(syncing||!writing()||!allowed()||(cloudOK&&next===null))return;
+   cancelRetry();syncing=true;
+   try{
+     if(!cloudOK){
+       const cloud=await restore();
+       if(!writing())return;
+       assertCurrent();
+       // İlk okumada sunucuya erişilemediyse yalnızca o sürümün üstüne yaz.
+       if(!canReconcile(cloud)){markStale();return}
+       cloudOK=true;next=JSON.stringify(S);persist(false);refresh();
+     }
+     while(writing()&&allowed()&&next!==null){
+       const body=next;next=null;
+       await queued(body);
+       if(!writing())return;
+       attempt=0;cloudFailed=false;persist(false);
+     }
+   }catch{
+     if(writing()){
+       next=JSON.stringify(S);cloudFailed=true;retryLater();
+     }
+   }finally{syncing=false;paintDraft()}
  }
- return {uid,device,async restore(){
-   const d=(await D.get(draft)).val();
-   if(!d)return null;
-   version=d.rev;priorDevice=d.device;acked=d.body;
-   tell('Son doğrulanan taslak · sürüm '+version);
-   return {body:d.body,other:priorDevice!==device};
- },push(raw){next=raw;flush()},flush,checkpoint(raw){next=null;return queued(raw)}};
+ return {uid,device,baseline,restore,flush,
+   matches:raw=>cloudOK&&acked===raw&&!syncing&&next===null,
+   push(raw,manual=false){
+     if(!writing())return;
+     if(manual||raw!==next){cancelRetry();attempt=0}
+     next=raw;
+     if(retryTimer===null&&(attempt<3||manual))flush();
+     paintDraft();
+   },
+   checkpoint(raw){
+     cancelRetry();next=null;
+     return queued(raw,true);
+   }
+ };
 }
 
  async function student(id){
@@ -804,7 +862,7 @@ async function p4Student(D,db,id,device){
    const user=auth.currentUser?.isAnonymous?auth.currentUser:(await F.signInAnonymously(auth)).user;
    const p4=await p4Student(D,db,id,user.uid),uid=p4.uid,report=ref(id+'/reports/'+uid);
    const previous=async()=> (await D.get(report)).val();
-   return {uid,p4,connected,logout,previous,D,db,identity:async()=> (await D.get(D.ref(db,'dersFinalCheck/minto/'+id+'/'+uid+'/identity'))).val(),roster:window.dersApi(D,db,uid,'minto',id),
+   return {uid,p4,connected,logout,previous,D,db,connectionUid:user.uid,sameUser:()=>auth.currentUser?.uid===user.uid&&auth.currentUser?.isAnonymous===true,identity:async()=> (await D.get(D.ref(db,'dersFinalCheck/minto/'+id+'/'+uid+'/identity'))).val(),roster:window.dersApi(D,db,uid,'minto',id),
      meta:(ok,fail)=>D.onValue(ref(id+'/meta'),s=>ok(s.val()),fail),
      async send(body){
        if(auth.currentUser?.uid!==user.uid)throw Error('Oturum değişti.');
@@ -823,6 +881,49 @@ async function p4Student(D,db,id,device){
 /* ---------- Durum ---------- */
 
 let examNotice=null,registered=null;
+// Sadece gerçek yenilemede, aynı sekme ve onaylı asıl cihazda devam et.
+const resumeNotice=(()=>{
+ const key='ders.resume.v4';
+ const clear=()=>{try{sessionStorage.removeItem(key)}catch{}};
+ const normal=()=>!DEMO&&!caseMissing&&window.isSecureContext&&/^[A-Za-z0-9_-]{20}$/.test(session);
+ function primary(person){
+   return !!(person?.no&&person.name&&remote?.p4?.device&&remote.p4.device===remote.uid&&remote.sameUser());
+ }
+ async function signature(person,notice,tab){
+   const bytes=new TextEncoder().encode(JSON.stringify([session,remote.uid,remote.p4.device,person.no,person.name,tab,notice.version,notice.at,notice.read,notice.rules]));
+   const hash=await crypto.subtle.digest('SHA-256',bytes);
+   return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
+ }
+ function read(){
+   try{
+    if(normal()&&performance.getEntriesByType('navigation')[0]?.type==='reload'){
+      const data=JSON.parse(sessionStorage.getItem(key)),n=data?.notice;
+      if(data?.tab&&data.tab===history.state?.dersTab&&data.sid===session&&data.sig&&
+        n?.version===document.getElementById('examNotice').dataset.version&&n.read===true&&n.rules===true&&
+        Number.isSafeInteger(n.at)&&n.at>0&&n.at<=Date.now()&&Date.now()-n.at<3*3600000)return data;
+    }
+   }catch{}
+   clear();return null;
+ }
+ async function confirm(data,person){
+   try{
+    if(!primary(person))return false;
+    const alias=localStorage.getItem('ders.rumuz.v1/'+session);
+    if(alias&&alias!==person.no)return false;
+    return data.sig===await signature(person,data.notice,data.tab)&&primary(person);
+   }catch{return false}
+ }
+ async function remember(person){
+   if(!normal()||!primary(person)||tabEnded||window.p4Ended){clear();return}
+   try{
+     const tab=crypto.randomUUID(),sig=await signature(person,examNotice,tab);
+     if(tabEnded||window.p4Ended||!primary(person))return;
+     history.replaceState({...history.state,dersTab:tab},'');
+     sessionStorage.setItem(key,JSON.stringify({tab,sid:session,sig,notice:examNotice}));
+   }catch{clear()}
+ }
+ return {clear,read,confirm,remember};
+})();
 let KEY='',frozen=false,pending=false,sessionOpen=false,online=false,remote=null;
 S=clone(DEF);
 let saveT,failed=false,draftReady=false,draftBase=null,staleDraft=false,deliveryIssue=false;
@@ -837,37 +938,132 @@ function reserveTab(){
   }).catch(reject)
  });
 }
+let localOK=true,cloudOK=false,cloudFailed=false,oldBase=null,oldBody=null;
 function draftWarning(text){
- put('draftAlert',text);$('#draftAlert').hidden=!text;
- if(text)put('store',text)
+ const el=$('#draftAlert');
+ if(el.textContent!==text)el.textContent=text;
+ el.hidden=!text;
+}
+function paintDraft(){
+ if(!draftReady||staleDraft||tabEnded||window.p4Ended)return;
+ const retry=$('#draftRetry');
+ if(frozen||S.solo||finalized){retry.hidden=true;draftWarning('');return}
+ const local=localOK&&!failed,match=remote.p4.matches(JSON.stringify(S));
+ put('store',local?(draftBase?'Bu cihazda kaydedildi.':'Taslak bu cihaza kaydedilir.'):'Bu cihazda kayıt doğrulanamadı.');
+ put('p4Sync',match?'Taslak sunucuda · sürüm '+remote.p4.baseline().rev:
+   !online?'Sunucu bağlantısı bekleniyor.':!cloudOK||cloudFailed?'Sunucu kaydı doğrulanamadı.':
+   pending?'Onay bekleniyor.':draftBase||!local?'Sunucu onayı bekleniyor.':'');
+ retry.hidden=!(!cloudOK||cloudFailed||failed&&localOK);
+ retry.disabled=pending||!online;
+ const msg=[!local?'Bu cihazdaki taslak kaydı doğrulanamadı.':'',
+   !cloudOK?'Sunucu kopyası okunamadı. Teslimden önce yeniden deneyin.':cloudFailed?'Sunucu kaydı doğrulanamadı. Yeniden deneyebilirsiniz.':''].filter(Boolean);
+ if(msg.length)msg.push('Bu sekmeyi açık tutun.');
+ draftWarning(msg.join(' '));
 }
 function markStale(){
- if(staleDraft)return;
+ if(staleDraft||tabEnded||finalized)return;
  staleDraft=true;clearTimeout(saveT);
- $('#ack').checked=false;$('#send').disabled=true;
-
+ $('#ack').checked=false;$('#send').disabled=$('#ack').disabled=true;
+ $('#draftRetry').hidden=true;
+ document.querySelectorAll('textarea[data-f]').forEach(el=>el.readOnly=true);
  if(S.solo){$('#solo').inert=true;$('#soloSend').disabled=true;}
- draftWarning('Bu anket başka bir sekmede değişti. Bu sekmeden kayıt ve teslim durduruldu. Geçerli taslağı kontrol etmesi için gözetmene bildirin.')
+ draftWarning('Başka bir sekmede veya cihazda farklı bir kayıt bulundu. Bu sekmeden kayıt ve teslim durduruldu. Taslakları silmeyin ve gözetmene bildirin.')
 }
 function storageFailure(){
  failed=true;
- draftWarning('Bu tarayıcıda taslak kaydı doğrulanamadı. Teslim onayı gelene kadar bu sekmeyi açık tutun.')
+ try{sessionStorage.setItem(KEY+'/failed-write','1')}catch{}
 }
-function persist(){
- if(!KEY||pending||frozen||S.solo||tabEnded||staleDraft||!draftReady)return;
+function localChanged(){
+ if(!localOK)return false;
+ try{return localStorage.getItem(KEY)!==draftBase}catch{storageFailure();return false}
+}
+function saveLocal(raw){
+ if(!localOK||staleDraft||tabEnded)return;
  try{
-  const raw=JSON.stringify(S),current=localStorage.getItem(KEY);
-  // Sekme kapanırken eski içeriği geri yazma. Değişiklik yoksa hiç yazma.
-  if(current!==draftBase&&current!==raw){markStale();return}
-  if(raw!==current)localStorage.setItem(KEY,raw);
-  draftBase=raw;remote?.p4?.push(raw);
-  if(failed){failed=false;draftWarning('');put('store','Taslak bu tarayıcıya kaydedilir.')}
+   const current=localStorage.getItem(KEY);
+   if(current!==draftBase){markStale();return}
+   if(raw!==current)localStorage.setItem(KEY,raw);
+   draftBase=raw;failed=false;
+   try{sessionStorage.removeItem(KEY+'/failed-write')}catch{}
  }catch{storageFailure()}
 }
-function save(){if(!pending){$("#ack").checked=false;errorMsg='';}clearTimeout(saveT);saveT=setTimeout(persist,180);invalidatePdf();refresh()}
+function ownerCopy(raw,person){
+ const data=JSON.parse(raw);
+ const copy=data?.solo?validateSolo(data):MintoReport.restore(raw);
+ if(copy.no!==person.no||copy.ad!==person.name)throw Error('Farklı rumuz.');
+ return copy;
+}
+// Yerel bekleyen değişikliğin hangi sunucu sürümünden çıktığını doğrula.
+// Son yazma yanıt gelmeden sayfa yenilenmişse gönderilen gövdeyi de tanı.
+function fromBase(cloud){
+ return oldBase&&((oldBase.rev===cloud.rev&&oldBase.base===cloud.body)||
+  (!cloud.other&&oldBase.rev+1===cloud.rev&&oldBase.flight===cloud.body));
+}
+function canReconcile(cloud){
+ if(!cloud)return !oldBase?.rev;
+ let copy;
+ try{copy=ownerCopy(cloud.body,registered)}catch{return false}
+ return !copy.solo&&(fromBase(cloud)||cloud.body===oldBody||cloud.body===JSON.stringify(S));
+}
+async function recoverDraft(person){
+ let local=null,server=null,cloud=null,failedWrite=false;
+ try{draftBase=localStorage.getItem(KEY)}catch{localOK=false;failed=true}
+ if(draftBase!==null){
+   try{
+     local=ownerCopy(draftBase,person);
+     oldBody=JSON.stringify(local);
+     oldBase=JSON.parse(draftBase)._pilot||null;
+   }catch{localOK=false;failed=true}
+ }
+ try{failedWrite=sessionStorage.getItem(KEY+'/failed-write')==='1'}catch{}
+ try{cloud=await remote.p4.restore();cloudOK=true}catch{cloudOK=false}
+ if(tabEnded||window.p4Ended)return;
+ if(localChanged()){markStale();return}
+ if(cloud)server=ownerCopy(cloud.body,person);
+ const loan=remote.p4.device!==remote.uid;
+ if(!cloudOK&&(!local||local.solo||loan||failedWrite))throw Error('Sunucu kopyası bekleniyor.');
+ if(server?.solo){
+   // Şık sırası, süreler ve doğrulanmış seçimler yalnızca sunucudan alınır.
+   S=server;frozen=true;saveLocal(cloud.body);
+ }else{
+   if(local?.solo||(!server&&cloudOK&&(oldBase?.rev||failedWrite||draftBase!==null&&!local)))throw Error('Önceki kayıt bekleniyor.');
+   let useServer=!!server;
+   if(local&&server&&oldBody!==JSON.stringify(server)){
+     const filled=copy=>surveyKeys.some(k=>copy[k].trim());
+     if(failedWrite||cloud.other&&!fromBase(cloud))useServer=true;
+     else if(fromBase(cloud))useServer=false;
+     else if(!filled(local)&&filled(server))useServer=true;
+     else if(!oldBase&&!filled(server)&&filled(local))useServer=false;
+     else if(oldBase?.base===oldBody)useServer=true;
+     else{markStale();return}
+   }
+   S=useServer?server:local||{...clone(DEF),ad:person.name,no:person.no};
+ }
+ draftReady=true;
+ if(!frozen&&(local||server))persist(false);
+ paintDraft();
+}
+function persist(push=true,manual=false){
+ if(!KEY||pending||frozen||S.solo||tabEnded||staleDraft||!draftReady)return;
+ if(!remote.sameUser()){markStale();return}
+ const raw=JSON.stringify(S);
+ // Sürüm bilgisi yalnızca tarayıcıda tutulur. Sunucu gövdesi V3 biçimindedir.
+ saveLocal(JSON.stringify({...S,_pilot:cloudOK?remote.p4.baseline():oldBase}));
+ if(staleDraft)return;
+ if(push)remote.p4.push(raw,manual);
+ else paintDraft();
+}
+function save(){
+ if(!pending){$('#ack').checked=false;errorMsg=''}
+ clearTimeout(saveT);persist(false);saveT=setTimeout(persist,180);invalidatePdf();refresh()
+}
+document.getElementById('draftRetry').onclick=()=>{
+ if(!online||pending||tabEnded||frozen||staleDraft||!draftReady)return;
+ clearTimeout(saveT);persist(true,true);
+};
 addEventListener('storage',e=>{
- if(!KEY||tabEnded||!draftReady||(e.key!==KEY&&e.key!==null))return;
- try{if(localStorage.getItem(KEY)!==draftBase)markStale()}catch{storageFailure()}
+ if(!localOK||!KEY||tabEnded||finalized||!draftReady||(e.key!==KEY&&e.key!==null))return;
+ if(localChanged())markStale();
 });
 addEventListener('pagehide',()=>{
  clearTimeout(saveT);persist();tabEnded=true;releaseTab?.();releaseTab=null
@@ -964,7 +1160,7 @@ let chosen=null,expired=false,finalized=false,workingChoice=false,choiceError=''
 let receivedRecord=null;
 
 // Oturumun başındaki sürüm kodu salt okunur. Eski ankette doğal sıra korunur.
-const surveyMode=id=>id?.startsWith('K3_')?'mixed':id?.startsWith('S3_')?'fixed':'legacy';
+const surveyMode=id=>/^K[34]_/.test(id)?'mixed':/^S[34]_/.test(id)?'fixed':'legacy';
 const normalOrder=Object.freeze([0,1,2,3,4,5]);
 const letters='ABCDEF';
 function orderFor(record,n){return record.v===1?normalOrder:record.orders[n]}
@@ -1014,7 +1210,8 @@ function rememberChoice(){
 }
 function saveConfirmed(data){
  S=data;freshItem=true;
- try{draftBase=JSON.stringify(S);localStorage.setItem(KEY,draftBase);localStorage.removeItem(selectionKey())}catch{}
+ saveLocal(JSON.stringify(S));paintDraft();
+ if(!staleDraft&&localOK)try{localStorage.removeItem(selectionKey())}catch{}
 }
 function hideSolo(){
  $('#solo').hidden=true;document.body.classList.remove('choosing');
@@ -1062,7 +1259,7 @@ function renderSolo(){
  }
  updateChoice();
 }
-const canChoose=()=>!tabEnded&&!window.p4Ended&&!staleDraft&&!finalized&&lastFlow==='solo'&&(normalTime()||lateTime());
+const canChoose=()=>!pv.held()&&!tabEnded&&!window.p4Ended&&!staleDraft&&!finalized&&lastFlow==='solo'&&(normalTime()||lateTime());
 function updateChoice(){
  if(!canChoose())return;
  const n=S.solo.answers.length,finished=n===10,seconds=Math.max(0,Math.ceil((until-nowLocal())/1000));
@@ -1131,8 +1328,10 @@ function finish(rec){
  const data=validateSolo(JSON.parse(rec.body));
  if(!registered||!Number.isSafeInteger(rec.submitted)||rec.studentNo!==registered.no||data.no!==registered.no||data.ad!==registered.name||data.solo.answers.length!==10)throw Error();
  clearTimeout(saveT);frozen=true;S=data;finalized=true;receivedRecord=rec;
- try{localStorage.removeItem(KEY);localStorage.removeItem(selectionKey())}catch{}
- lastFlow='done';
+ if(localOK&&(!draftReady||!localChanged()))try{localStorage.removeItem(KEY);localStorage.removeItem(selectionKey())}catch{}
+ try{sessionStorage.removeItem(KEY+'/failed-write')}catch{}
+ $('#draftRetry').hidden=true;draftWarning('');
+ lastFlow='done';pv.stop();
  $('#work').hidden=$('nav').hidden=$('#steps').hidden=$('#receipt').hidden=$('#lobby').hidden=$('#soloCard').hidden=$('#soloHint').hidden=$('#soloActions').hidden=$('#pauseReport').hidden=true;
  $('#solo').hidden=$('#soloDone').hidden=false;
  document.body.classList.remove('choosing');
@@ -1180,11 +1379,14 @@ function syncFlow(){
  if(next!=='solo')hideSolo();
  if(next==='entry'){
   const entry=$('#rosterGate'),eligible=normalTime()&&!!remote.roster;
-  $('#lobby').hidden=eligible;entry.hidden=!eligible;
+  $('#lobby').hidden=eligible;entry.hidden=!eligible;refresh();
   if(!eligible)entry.replaceChildren();
   if(eligible&&!entry.childElementCount)window.dersCheck(entry,remote.roster,acceptPerson);
   if(!eligible)put('wait','Anket katılıma kapalı. Öğretim elemanınızdan güncel bağlantıyı isteyin.');
- }else if(writing){$('#ack').checked=false;go();updWC();refresh()}
+ }else if(writing){
+   $('#ack').checked=false;go();updWC();refresh();
+   if(draftReady&&(!cloudOK||draftBase!==null))persist();
+ }
  else if(next==='paused'){
   status('Anket kapalı');put('pauseHint','Önceden kaydedilmiş yanıtlarınız korunur. Yeni yanıt girişi şu anda kapalı.');
  }else if(next==='solo'){
@@ -1207,14 +1409,15 @@ function status(t,bad=false){put('status',t);$('#status').classList.toggle('bad'
 function refresh(){
 
   if(frozen||['old','solo','paused','done'].includes(lastFlow))return;
+  paintDraft();
   const ack=$('#ack').checked;
-  $('#send').disabled=staleDraft||tabEnded||pending||!sessionOpen||!online||!ack||MintoReport.review(S).kind!=='complete';
+  $('#send').disabled=!draftReady||!cloudOK||staleDraft||tabEnded||pending||!sessionOpen||!online||!ack||MintoReport.review(S).kind!=='complete';
   $('#send').textContent=pending?'Kayıt onayı bekleniyor…':'Görüşlerimi gönder';
   if(!remote)return;
   const label=(registered?registered.name+' · ':'')+(room?room+' · ':'');
-  status(label+(!online?'Bağlantı bekleniyor':waitingForClock()?(registered?'Katılım onaylandı':'Katılım açık'):!sessionOpen?'Teslim şu anda kapalı':'Teslime açık'),!online);
+  status(label+(!online?'Bağlantı bekleniyor':!reportReady||!examClock.ready()?'Oturum kontrol ediliyor…':!registered?(normalTime()?'Katılım açık':'Katılım kapalı'):!sessionOpen?'Anket kapalı':'Teslime açık'),!online);
   if(!$('#lobby').hidden&&!sessionOpen) {
-    put('wait',!online?'İnternet bağlantısı bekleniyor. Bağlantınız kesildiyse tekrar deneyebilirsiniz.':metaNow?.quizPin?'İkinci bölüm açıldı. Ankete başladığınız tarayıcıyı kullanın.':metaNow&&!sessionOpen?'Teslim açık değil. Gözetmene başvurun veya açılmasını bekleyin.':waitText);
+    put('wait',!online?'İnternet bağlantısı bekleniyor. Bağlantınız kesildiyse tekrar deneyebilirsiniz.':metaNow?.quizPin?'İkinci bölüm açıldı. Ankete başladığınız tarayıcıyı kullanın.':!reportReady||!examClock.ready()?'Oturum bilgileri alınıyor. Lütfen bekleyin.':!registered?'Katılım şu anda kapalı. Öğretim elemanınızdan bilgi alın.':waitText);
     $('#retry').hidden=online;
   }
   put('message',staleDraft?$('#draftAlert').textContent:pending?'Onay gelene kadar sayfayı açık tutun.':errorMsg||(!online?'Bağlantı kurulunca tekrar deneyin.':!sessionOpen?'Oturum şu anda teslim almıyor. Gözetmene başvurun.':'Gönderince 10 soru açılır. Her soru için 30 saniyeniz var.'));
@@ -1226,7 +1429,7 @@ function populate(){
  $('#steps').hidden=true;
 }
 function canSubmit(){
- return !tabEnded&&!staleDraft&&registered&&S.no===registered.no&&S.ad===registered.name&&examNotice?.read&&examNotice.rules&&!pending&&!frozen&&remote&&online&&lastFlow==='writing'&&(normalTime()||lateTime())&&$('#ack').checked&&MintoReport.review(S).kind==='complete';
+ return draftReady&&cloudOK&&!tabEnded&&!staleDraft&&registered&&S.no===registered.no&&S.ad===registered.name&&examNotice?.read&&examNotice.rules&&!pending&&!frozen&&remote&&online&&lastFlow==='writing'&&(normalTime()||lateTime())&&$('#ack').checked&&MintoReport.review(S).kind==='complete';
 }
 
 $('#ack').onchange=()=>{errorMsg='';refresh()};
@@ -1250,7 +1453,7 @@ async function submitReport(){
  }
 }
 window.addEventListener('beforeunload',e=>{if(pending||workingChoice){e.preventDefault();e.returnValue=''}});
-async function start(){
+async function start(resume=null){
  if(!examNotice?.read||!examNotice.rules)return;
  populate();
  if(caseMissing||typeof session!=='string'||!/^[A-Za-z0-9_-]{20}$/.test(session)||(!DEMO&&location.protocol!=='https:')){
@@ -1268,8 +1471,12 @@ async function start(){
     put('wait','İlk sekmeden devam edin. O sekmeyi kapattıysanız yeniden deneyin.');
     return
   }
-  const prev=await remote.previous();
   const remembered=await remote.identity();
+  if(resume&&!await resumeNotice.confirm(resume,remembered)){
+    clearTimeout(warn);resumeNotice.clear();location.reload();return
+  }
+  if(tabEnded||window.p4Ended)return;
+  const prev=await remote.previous();
   if(remembered?.no&&remembered?.name)registered=Object.freeze({no:remembered.no,name:remembered.name});
   if(prev&&!registered){
     clearTimeout(warn);
@@ -1281,37 +1488,22 @@ async function start(){
    clearTimeout(warn);
    const old=JSON.parse(prev.body);
    if(!old.solo){status('Önceki anket kaydınız korunuyor.');put('wait','Yeni anket için güncel bağlantıyı kullanın.');return}
-   finish(prev);return
+   finish(prev);await resumeNotice.remember(registered);return
   }
   const entry=$('#rosterGate');
   acceptPerson=async function(person){
    if(frozen)throw Error('Görüşler kaydedildi.');
    try{
-    const cloud=await remote.p4?.restore();
-    let raw=localStorage.getItem(KEY);
-    if(cloud&&JSON.parse(cloud.body)?.solo){
-     const prior=validateSolo(JSON.parse(cloud.body));
-     if(prior.no!==person.no||prior.ad!==person.name)throw Error('Rumuz uyuşmuyor.');
-     S=prior;frozen=true;raw=cloud.body;
-     try{localStorage.setItem(KEY,raw)}catch{}
-    }else if(cloud&&(raw===null||cloud.other)){
-     const d=MintoReport.restore(cloud.body);
-     if(d.no!==person.no||d.ad!==person.name)throw Error('Kaydedilmiş taslak farklı.');
-     raw=cloud.body;localStorage.setItem(KEY,raw);
-    }
-    draftBase=raw;
-    if(!frozen&&raw!==null){
-     if(JSON.parse(raw)?.solo)throw Error('Sunucu kaydı bekleniyor.');
-     const draft=MintoReport.restore(raw);
-     if((!draft.no||draft.no===person.no)&&(!draft.ad||draft.ad===person.name))S=draft;
-     else throw Error('Taslak farklı bir kayda ait.');
-    }
-    draftReady=true;
+    await resumeNotice.remember(person);
+    if(tabEnded||window.p4Ended)return;
+    await recoverDraft(person);
+    if(tabEnded||window.p4Ended)return;
+    if(!draftReady)throw Error('Taslak bekleniyor.');
    }catch{
-    draftReady=false;
+    draftReady=false;reportReady=false;
     problem('Taslağınız doğrulanamadı. Bağlantınızı kontrol ederek aynı tarayıcıdan yeniden deneyin.');entry.hidden=true;$('#lobby').hidden=false;$('#retry').hidden=false;return;
    }
-   registered=Object.freeze({...person});S.ad=registered.name;S.no=registered.no;window.ogrenciMesaj?.({D:remote.D,db:remote.db,uid:remote.uid,sid:session,ad:registered.name});
+   registered=Object.freeze({...person});S.ad=registered.name;S.no=registered.no;pv.start();window.ogrenciMesaj?.({D:remote.D,db:remote.db,uid:remote.uid,sid:session,ad:registered.name});
    document.querySelectorAll('[data-f]').forEach(el=>el.value=S[el.dataset.f]||'');
    entry.hidden=true;entry.replaceChildren();
    $('#lobby').hidden=true;
@@ -1340,19 +1532,97 @@ if(caseMissing||!/^[A-Za-z0-9_-]{20}$/.test(session)){
   $('#examNotice').hidden=true;$('#lobby').hidden=false;
   put('question','Güncel karekodu okutun');
   put('wait','Ankete katılmak için öğretim elemanınızın gösterdiği QR kodunu telefonunuzla okutun.');
-}else window.setupExamNotice(confirmed=>{
+}else{
+ const resume=resumeNotice.read();
+ if(resume)openSurvey(Object.freeze(resume.notice),resume);
+ else window.setupExamNotice(openSurvey);
+}
+function openSurvey(confirmed,resume=null){
  if(examNotice||!confirmed.read||!confirmed.rules)return;
  examNotice=confirmed;
+ $('#examNotice').hidden=true;
  $('#lobby').hidden=false;
  $('#status').hidden=false;
  $('#status').focus({preventScroll:true});
- start();
-});
+ start(resume);
+}
 
 
 </script>
 <script>
 'use strict';
+const pv=(()=>{
+ const banner=document.createElement('div');
+ banner.id='p4Banner';banner.setAttribute('aria-live','polite');banner.hidden=true;banner.setAttribute('role','status');
+ banner.style.cssText='margin:12px auto;padding:14px 18px;max-width:45rem;background:#fff3dd;color:#713500;border-left:5px solid #bd680e;line-height:1.45';
+ document.querySelector('header').after(banner);
+ let mode='watch',events={},releases={},missing=new Set(['mode','events','release']),failure='',user='',offAt=0,up=false,hadLink=false,away=null,lock=false,rendered=false;
+ let D,db,root,stopped=false,pair=0,link=null;
+ const enabled=()=>/^[KS]4_/.test(session)&&!stopped&&!window.p4Ended&&!finalized;
+ const phase=()=>lastFlow==='solo'?'choice':'write';
+ const stamp=()=>Math.floor(examClock.ready()?nowLocal():Date.now());
+ function paint(){
+  const active=enabled()&&user;
+  lock=!!active&&Object.entries(events).some(([k,e])=>e.type==='lock'&&!releases[k]);
+  const hold=!!active&&(lock||!!missing.size);
+  const msg=active?[!up&&hadLink?'Bağlantı kesildi. Sayfayı açık tutun. Bağlantı dönünce kaydı kontrol edin.':'',failure,lock?'Anketiniz kilitli. Yanıtlarınız korunuyor. Gözetmene sor düğmesini kullanın veya elinizi kaldırın.':missing.size?'Oturum doğrulanıyor…':''].filter(Boolean).join(' '):'';
+  banner.hidden=!msg;if(banner.textContent!==msg)banner.textContent=msg;
+  if(rendered!==hold){rendered=hold;document.body.classList.toggle('v4held',hold);MintoFocus.sync();if(lock){persist();window.scrollTo(0,0)}if(!hold&&lastFlow==='solo')updateChoice()}
+ }
+ function record(type,ms=0,p=phase(),m=mode,time=stamp()){
+  if(!enabled()||!user)return;
+  return D.set(D.push(D.ref(db,root+'events/'+user)),{type,phase:p,ms:Math.min(86400000,Math.max(0,Math.floor(ms))),mode:m,clock:time,at:D.serverTimestamp()})
+   .catch(()=>{if(enabled()){failure='Olayın kaydı doğrulanamadı. Gözetmene bildirin.';paint()}});
+ }
+ const fail=()=>{if(enabled()){failure='İzleme durumu doğrulanamadı. Gözetmene bildirin.';paint()}};
+ async function net(ok){
+  if(!enabled()||!user)return;
+  if(!ok){
+   if(up&&hadLink&&!offAt){offAt=stamp();record('offline',0,phase(),mode,offAt)}
+   up=false;pair++;paint();return
+  }
+  if(up)return;
+  up=hadLink=true;
+  if(offAt){record('back',stamp()-offAt);offAt=0}
+  paint();
+  const token=++pair;
+  try{
+   const path=D.push(D.ref(db,root+'links/'+user));
+   await D.set(path,{start:D.serverTimestamp(),via:remote.connectionUid});
+   if(token!==pair||!enabled()||!up)return;
+   link=D.child(path,'end');
+   await D.onDisconnect(link).set(D.serverTimestamp())
+  }catch{if(up&&token===pair)fail()}
+ }
+ function start(){
+  if(!enabled()||user)return;
+  ({D,db,uid:user}=remote);root='iz4/'+session+'/';
+  const listen=(k,fn)=>D.onValue(D.ref(db,root+k+(k==='mode'?'':'/'+user)),s=>{if(!enabled())return;fn(s.val());missing.delete(k);paint()},fail);
+  listen('mode',m=>{if(mode!==m)away=null;mode=m||'watch'});
+  listen('events',e=>events=e||{});
+  listen('release',r=>releases=r||{});
+  remote.connected(net);paint();
+  if(performance.getEntriesByType('navigation')[0]?.type==='reload')record('resume');
+ }
+ function focus(out){
+  if(!enabled()||!user||lock||mode==='pause'||!sessionOpen||!['writing','solo'].includes(lastFlow)){away=null;return}
+  if(out){if(!away)away={start:Date.now(),m:mode,p:phase()};return}
+  if(!away)return;
+  const a=away;away=null;
+  const elapsed=Math.max(0,Date.now()-a.start);
+  if(elapsed<2000||a.m!==mode)return;
+  const reset=Object.keys(releases).sort().pop()||'';
+  const active=Object.entries(events).filter(([k,x])=>k>reset&&x.mode==='active'&&x.type==='away');
+  const limit=mode==='active'&&(elapsed>10000||active.length>=2||active.reduce((t,[,e])=>t+e.ms,elapsed)>20000);
+  record(limit?'lock':'away',elapsed,a.p,a.m);
+ }
+ function stop(){
+   if(link&&up){const path=link;D.set(path,D.serverTimestamp()).then(()=>D.onDisconnect(path).cancel()).catch(()=>{})}
+   stopped=true;banner.hidden=true;rendered=false;document.body.classList.remove('v4held')
+ }
+ return {focus,start,stop,held:()=>rendered};
+})();
+
 const MintoFocus=(()=>{
  let blurred=false,blocked=false,wasEditing=false,knownHeight=0,knownWidth=0,previous='';
  const cover=document.querySelector('#cover'),work=document.querySelector('#work');
@@ -1375,7 +1645,7 @@ const MintoFocus=(()=>{
  }
  function sync(){
    if(window.p4Ended)return false;
-   const why=reason(),next=!!why;
+   const why=reason(),next=!!why;pv.focus(next);
    if(next&&!blocked){
 
       persist();
@@ -1385,11 +1655,12 @@ const MintoFocus=(()=>{
    blocked=next;
    cover.hidden=!next;
    if(next)document.querySelector('#why').textContent=why;
-   for(const el of [work,document.querySelector('#solo'),document.querySelector('nav'),document.querySelector('#steps')])el.inert=blocked||pending;
+   for(const el of [work,document.querySelector('#solo'),document.querySelector('nav'),document.querySelector('#steps')])el.inert=blocked||pending||pv.held()||staleDraft;
    if(!next&&wasEditing&&!pending){wasEditing=false;if(previous)document.getElementById(previous)?.scrollIntoView({block:'center',behavior:'instant'})}
-   return !next;
+   return !next&&!pv.held()&&!staleDraft;
  }
  function capture(e){
+   if(e.target?.closest?.('#gmAc,#gmP,#p4Swap,#draftRetry'))return;
    if((!work.hidden&&!frozen||lastFlow==='solo')&&!pending&&(!sync()||cover.contains(e.target))){
       if(e.type==='pointerdown'&&document.hasFocus()&&!document.hidden){blurred=false;sync()}
       e.preventDefault();e.stopImmediatePropagation();

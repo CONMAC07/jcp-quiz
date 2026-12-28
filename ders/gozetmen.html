@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#123749">
-<title>Gözetmen · Ders anketi</title>
+<title>Gözetmen · Ders anketi · V4</title>
 <style>
 :root{color-scheme:light;--ink:#102f40;--main:#00675d;--deep:#123749;--mint:#d8f4ea;--pale:#eff5f6;--line:#d4e1e5;--sub:#496372;--warn:#8d4320;--white:#fff;--soft:#f5f8f9;--red:#97332a;--gap:clamp(14px,2.2vw,24px)}
 *{box-sizing:border-box}html{background:#f0f5f6;-webkit-text-size-adjust:100%}
@@ -61,8 +61,9 @@ summary{font-weight:670;font-size:16px;padding:6px 0}details>summary+*{margin-to
 <main class="wrap">
  <p id="connectionProblem" class="hint warn" role="alert" hidden></p>
  <section id="staff" class="stack" hidden>
-  <div id="messageOptions" class="card stack short">
-   <div class="row spread"><h2>Mesajlaşma</h2><span class="pill" id="staffState"></span></div>
+  <div class="card stack short" id="v4Locks" hidden><h2 id="v4LockTitle">Telefonlar</h2><div id="v4Queue" class="stack short"></div></div>
+<div id="messageOptions"  class="card stack short">
+   <div class="row spread"><h2>Mesajlaşma · V4</h2><span class="pill" id="staffState"></span></div>
    <div id="modes" class="segment" role="group" aria-label="Mesaj ayarı"><button data-mode="open">Açık</button><button data-mode="announce">Yalnız duyuru</button><button data-mode="off">Kapalı</button></div>
    <p id="msgHint" class="muted"></p>
   </div>
@@ -71,7 +72,7 @@ summary{font-weight:670;font-size:16px;padding:6px 0}details>summary+*{margin-to
    <div class="row short"><button class="main stretch" id="broadcast">Sınıfa duyuru</button><button class="stretch" id="private">Özel mesaj</button></div>
    <label id="picker" hidden>Katılımcı<select id="partner"></select></label>
    <div id="threads" class="stack short"></div>
-   <button id="clearAll" class="flat alert">Mesajları temizle</button>
+   <button id="clearAll" class="flat alert">Mesajları gizle</button>
   </div>
   <div id="conversation" class="card stack" hidden>
    <div class="row spread"><button class="flat" id="back">‹ Gelen kutusu</button><h2 id="chatTitle"></h2></div>
@@ -86,7 +87,7 @@ summary{font-weight:670;font-size:16px;padding:6px 0}details>summary+*{margin-to
     <div class="row short" id="suggest"><button class="subtle" type="button">Yanınıza geliyorum.</button><button class="subtle" type="button">Lütfen sayfayı açık tutun.</button></div>
     <div class="row spread"><small id="charCount">0 / 240</small><button class="main" id="sendMsg">Gönder</button></div>
    </form>
-   <button class="flat alert" id="clearThread">Bu yazışmayı temizle</button>
+   <button class="flat alert" id="clearThread">Yazışmayı gizle</button>
   </div>
  </section>
  <footer id="foot"></footer>
@@ -107,7 +108,7 @@ function dersDb(D){
  const ref=(db,p)=>{
   if(typeof p!=='string'||p.startsWith('/')||p.includes('..'))throw Error('Adres doğrulanamadı.');
   if(p==='.info/connected'||p==='.info/serverTimeOffset')return D.ref(db,p);
-  if(!/^(minto|dersFinalCheck|p4|jcp|gorevli|haber)\//.test(p))throw Error('Bu alan anketin dışında.');
+  if(!/^(minto|dersFinalCheck|p4|jcp|gorevli|haber|iz4|gizle4)\//.test(p))throw Error('Bu alan anketin dışında.');
   return D.ref(db,'ders5/'+p);
  };
  return Object.freeze({...D,ref});
@@ -131,7 +132,8 @@ async function sdk(){return Promise.all(['app','auth','database'].map(x=>import(
    try{await D.set(D.ref(db,'gorevli/'+sid+'/claim'),{uid:user.uid,secret:claim})}
    catch(e){if(!denied(e)||!(await D.get(ref('mode'))).exists())throw e}
   }
-  const data={people:{},inbox:{},all:{},mode:'off'},live={online:false,failed:false};
+  const v4=/^[KS]4_/.test(sid);
+ const data={...(v4?{hide4:{},track4:{}}:{}),people:{},inbox:{},all:{},mode:'off'},live={online:false,failed:false};
   const off=[];
   let primed=false;
   const detach=()=>{while(off.length)off.pop()()};
@@ -141,7 +143,7 @@ async function sdk(){return Promise.all(['app','auth','database'].map(x=>import(
   }));
   try{
    await Promise.all(Object.keys(data).map(key=>new Promise((done,fail)=>{
-    off.push(D.onValue(ref(key),x=>{
+    off.push(D.onValue(key==='hide4'?D.ref(db,'gizle4/'+sid):key==='track4'?D.ref(db,'iz4/'+sid):ref(key),x=>{
      data[key]=x.val()??(key==='mode'?'off':{});
      done();
      if(primed)window.dersYenile?.();
@@ -157,32 +159,46 @@ async function sdk(){return Promise.all(['app','auth','database'].map(x=>import(
   }catch(e){detach();throw e}
   primed=true;
   window.dersClaimed?.();
-  return {D,ref,data,live};
+  return {D,ref,data,live,db,actor:user.uid};
  }
  const denied=e=>/permission[ _-]?denied|unauthorized/i.test(String(e?.code||e?.message||''));
  async function api(x){
-  const {D,ref,data:c,live}=await(init??=start(x.token).then(v=>(chan=v)).catch(e=>{init=null;throw e}));
+  const {D,ref,data:c,live,db,actor}=await(init??=start(x.token).then(v=>(chan=v)).catch(e=>{init=null;throw e}));
   if(live.failed||!live.online)throw Error();
   const roster=Object.entries(c.people),slot=String(x.slot||''),uid=roster.find(([u,n])=>n===slot)?.[0];
   const messages=()=>{
    const all=Object.entries(c.all).map(([id,v])=>({...v,id,slot:'all',seen:Object.keys(v.read||{}).length,total:roster.length}));
    for(const [user,no] of roster)for(const [id,v] of Object.entries(c.inbox[user]||{}))all.push({...v,id,slot:no});
-   return all;
-  };
+   return all.filter(m=>m.slot==='all'?!c.hide4?.all?.[m.id]:!c.hide4?.inbox?.[roster.find(([,n])=>n===m.slot)?.[0]]?.[m.id]);
+ };
   if(x.action==='send'){
    if(slot!=='all'&&!uid)throw Error();
    const all=slot==='all';
    await D.set(D.push(ref(all?'all':'inbox/'+uid)),{from:all?'all':'staff',text:x.text,at:D.serverTimestamp()})
   }else if(x.action==='clear'){
-   if(slot==='*')await Promise.all(['all','inbox'].map(k=>D.remove(ref(k))));
-   else if(uid)await D.remove(ref('inbox/'+uid));else throw Error()
-  }else if(x.action==='mode')await D.set(ref('mode'),x.mode);
+   if(!c.hide4||(!uid&&slot!=='*'))throw Error();
+    const changes={};
+    for(const m of messages()){
+      if(slot!=='*'&&slot!==m.slot)continue;
+      const target=m.slot==='all'?'all':'inbox/'+roster.find(([,n])=>n===m.slot)[0];
+      changes[target+'/'+m.id]=true;
+    }
+    if(Object.keys(changes).length)await D.update(D.ref(db,'gizle4/'+sid),changes)
+ }else if(x.action==='unlock'){
+    const id=x.key,reason=String(x.reason||'').trim();
+    if(!uid||c.track4?.events?.[uid]?.[id]?.type!=='lock'||c.track4?.release?.[uid]?.[id]||reason.length<3||reason.length>180)throw Error();
+    await D.set(D.ref(db,'iz4/'+sid+'/release/'+uid+'/'+id),{reason,by:actor,at:D.serverTimestamp()});
+ }else if(x.action==='mode')await D.set(ref('mode'),x.mode);
   else if(x.action==='seen'){
    const a={};
    for(const [u] of roster)for(const [k,v] of Object.entries(c.inbox[u]||{}))if(x.ids.includes(k)&&v.from==='student'&&!v.seen)a[u+'/'+k+'/seen']=true;
    if(Object.keys(a).length)await D.update(ref('inbox'),a);
   }else if(x.action!=='status')throw Error();
-  return {ok:true,role:'staff',open:true,mode:c.mode,people:roster.map(([u,slot])=>({slot})).sort((a,b)=>a.slot.localeCompare(b.slot)),messages:messages()};
+  const locks=[];
+ for(const [u,no] of roster)for(const [key,evt] of Object.entries(c.track4?.events?.[u]||{})){
+   if(evt.type==='lock'&&!c.track4?.release?.[u]?.[key])locks.push({slot:no,key,at:evt.at});
+ }
+ return {ok:true,role:'staff',open:true,tracking:c.track4?(c.track4.mode||'watch'):'',locks:locks.sort((a,b)=>a.at-b.at),mode:c.mode,people:roster.map(([u,slot])=>({slot})).sort((a,b)=>a.slot.localeCompare(b.slot)),messages:messages()};
  }
  window.sinifFetch=async (url,opts)=>{
   if(url!=='/api/panel')throw Error();
@@ -357,6 +373,25 @@ function messages(){
  })
 }
 function renderStaff(){
+ $('v4Locks').hidden=!state.tracking||!!chat&&!state.locks.length;
+ if(state.tracking){
+  text('v4LockTitle',({watch:'Yalnız izleme',active:'Kilit etkin',pause:'Kilit askıda'})[state.tracking]+' · '+state.locks.length+' kilitli');
+  once('v4Queue',state.locks.map(x=>x.key),()=>{
+   $('v4Queue').replaceChildren();
+   for(const x of state.locks){
+    const btn=document.createElement('button');btn.type='button';btn.dataset.unlock=x.slot;
+    btn.textContent=x.slot+' · Kilidi aç';
+    btn.onclick=async()=>{
+     const reason=prompt(x.slot+' için kilit açma gerekçesi')?.trim();
+     if(!reason)return;
+     if(reason.length<3||reason.length>180){alert('Gerekçeyi 3–180 karakterle yazın.');return}
+     if(!confirm('Yalnız '+x.slot+' için kilit açılsın mı?'))return;
+     await change('unlock',{slot:x.slot,key:x.key,reason},'Kilit açıldı.')
+    };
+    $('v4Queue').append(btn)
+   }
+  });
+ }
  $('staff').hidden=false;
  text('staffState',state.open?'Katılım açık':'Katılım kapalı');$('staffState').className=state.open?'pill on':'pill pause';
  text('msgHint',state.mode==='off'?'Yeni mesajlar kapalı.':state.mode==='announce'?'Yalnız sınıf duyuruları açık.':'Mesaj iki saniye görünürse okundu sayılır. Yanıt vermeniz gerekmez.');
@@ -434,12 +469,12 @@ function staffInit(){
   }
  };
  $('clearThread').onclick=async()=>{
-  const slot=chat;if(!slot||slot==='all'||!confirm('Katılımcı '+labelFor(slot)+' ile yazışma iki taraftan da silinsin mi?'))return;
-  if(await change('clear',{slot},'Yazışma temizlendi.')){if(chat===slot)toLatest()}
+  const slot=chat;if(!slot||slot==='all'||!confirm('Katılımcı '+labelFor(slot)+' ile yazışma iki taraftan da gizlensin mi? Kayıtlar korunur.'))return;
+  if(await change('clear',{slot},'Yazışma gizlendi.')){if(chat===slot)toLatest()}
  };
  $('clearAll').onclick=async()=>{
-  if(!confirm('Duyurular ve özel mesajlar tüm ekranlardan silinsin mi?'))return;
-  if(await change('clear',{slot:'*'},'Mesajlar temizlendi.'))drafts.clear()
+  if(!confirm('Duyurular ve özel mesajlar tüm ekranlardan gizlensin mi? Kayıtlar korunur.'))return;
+  if(await change('clear',{slot:'*'},'Mesajlar gizlendi.'))drafts.clear()
  };
  $('chatLog').onscroll=()=>{updateJump();watch()};
  window.addEventListener('blur',()=>waiting.clear());
