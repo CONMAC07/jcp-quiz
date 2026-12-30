@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#123749">
-<title>Gözetmen · Ders anketi · V4</title>
+<title>Gözetmen · Ders anketi · V4.1</title>
 <style>
 :root{color-scheme:light;--ink:#102f40;--main:#00675d;--deep:#123749;--mint:#d8f4ea;--pale:#eff5f6;--line:#d4e1e5;--sub:#496372;--warn:#8d4320;--white:#fff;--soft:#f5f8f9;--red:#97332a;--gap:clamp(14px,2.2vw,24px)}
 *{box-sizing:border-box}html{background:#f0f5f6;-webkit-text-size-adjust:100%}
@@ -63,7 +63,7 @@ summary{font-weight:670;font-size:16px;padding:6px 0}details>summary+*{margin-to
  <section id="staff" class="stack" hidden>
   <div class="card stack short" id="v4Locks" hidden><h2 id="v4LockTitle">Telefonlar</h2><div id="v4Queue" class="stack short"></div></div>
 <div id="messageOptions"  class="card stack short">
-   <div class="row spread"><h2>Mesajlaşma · V4</h2><span class="pill" id="staffState"></span></div>
+   <div class="row spread"><h2>Mesajlaşma · V4.1</h2><span class="pill" id="staffState"></span></div>
    <div id="modes" class="segment" role="group" aria-label="Mesaj ayarı"><button data-mode="open">Açık</button><button data-mode="announce">Yalnız duyuru</button><button data-mode="off">Kapalı</button></div>
    <p id="msgHint" class="muted"></p>
   </div>
@@ -236,7 +236,7 @@ if(pathOK&&valid(room)){
  }else try{token=sessionStorage.getItem(key)||''}catch{}
 }
 window.dersClaimed=()=>{token='bagli';try{sessionStorage.setItem(key,token)}catch{}};
-if(split>=0)try{history.replaceState(null,'',location.pathname+(valid(room)?'#'+room:''))}catch{}
+if(split>=0)try{history.replaceState(null,'',location.pathname+location.search+(valid(room)?'#'+room:''))}catch{}
 let ended=false,state=null,net=false,saving=false,reading=null,stamp=0,toastTime,updated=0;
 const stamps={};
 function once(name,value,draw){const test=JSON.stringify(value);if(stamps[name]===test)return;draw();stamps[name]=test}
@@ -366,7 +366,7 @@ function messages(){
    if(fromStudent(m)&&!m.seen)line.dataset.unread='1';else delete line.dataset.unread;
    rendered.push(line)
   }
-  if(!items.length)rendered.push(node('p','empty',full?'Duyurular anketin her iki bölümündeki katılımcılara ulaşır.':'Henüz yazışma yok.'));
+  if(!items.length)rendered.push(node('p','empty',full?'Duyurular anket boyunca katılımcılara ulaşır.':'Henüz yazışma yok.'));
   for(let i=0;i<rendered.length;i++)if(log.children[i]!==rendered[i])log.insertBefore(rendered[i],log.children[i]||null);
   while(log.children.length>rendered.length)log.lastElementChild.remove();
   if(follow)toLatest();else{log.scrollTop=pos;updateJump()}
@@ -447,7 +447,7 @@ function watch(){
 }
 function staffInit(){
  document.body.className='proctor';
- text('roleLabel','Ders anketi');text('roleTitle','Gözetmen');document.title='Gözetmen · Ders anketi';
+ text('roleLabel','Ders anketi');text('roleTitle','Gözetmen');document.title='Gözetmen · Ders anketi · V4.1';
  for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{if(state.mode!==b.dataset.mode)change('mode',{mode:b.dataset.mode})};
  $('private').onclick=()=>{$('picker').hidden=!$('picker').hidden;$('partner').value='';if(!$('picker').hidden)$('partner').focus()};
  $('partner').onchange=e=>{if(e.target.value)enter(e.target.value)};
@@ -478,7 +478,7 @@ function staffInit(){
  };
  $('chatLog').onscroll=()=>{updateJump();watch()};
  window.addEventListener('blur',()=>waiting.clear());
- setInterval(watch,220);text('foot','Yazılı görüşler ve seçimler boyunca bu ekranı açık tutun.')
+ setInterval(watch,220);text('foot','Anket boyunca bu ekranı açık tutun.')
 }
 staffInit();
 window.dersYenile=()=>{if(!saving&&!reading&&!document.hidden)refresh()};
