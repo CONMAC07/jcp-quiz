@@ -174,6 +174,9 @@ html[data-anket-ozet],html[data-anket-ozet] body{background:#edf4f5}
 html[data-anket-ozet] body{min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:calc(22px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));color:#142f42}
 html[data-anket-ozet] body>:not(#anketOzet){display:none!important}
 #anketOzet{width:100%;max-width:552px;margin:auto;padding:0;min-width:0;font:normal 1rem/1.47 var(--font);text-align:left}
+#anketOzet [hidden]{display:none!important}
+#anketOzet #oz-state p{line-height:1.55;color:#264457}
+#anketOzet #oz-state button{display:block;margin-top:18px;background:#00695f;color:white;font-weight:700;border-radius:11px;min-height:48px;padding:10px 20px;border:none}
 #anketOzet .oz-meta{font-size:.8rem;font-weight:650;display:flex;align-items:center;gap:9px;margin:0 3px 14px;color:#385568}
 #anketOzet .oz-meta svg{flex:none}
 #anketOzet .oz-card{background:white;border-radius:20px;box-shadow:0 10px 40px rgba(11,51,68,.08),0 0 0 1px rgba(11,51,68,.08)}
@@ -185,7 +188,7 @@ html[data-anket-ozet] body>:not(#anketOzet){display:none!important}
 #anketOzet .oz-stat strong{font-size:clamp(2.5rem,11vw,3.25rem);color:#95efdc;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
 #anketOzet .oz-stat span{font-size:.95rem;line-height:1.22;font-weight:600}
 #anketOzet .oz-track{display:flex;gap:3px;margin:17px 0 10px;overflow:hidden;border-radius:5px}
-#anketOzet .oz-track i{flex:26;height:8px;background:#83decd}
+#anketOzet .oz-track i{flex:1;height:8px;background:#83decd}
 #anketOzet .oz-track i+i{flex:1;background:#b4c6d1}
 #anketOzet .oz-detail{color:#e0edf2;font-size:.88rem;line-height:1.45}
 #anketOzet .oz-actions{display:grid;grid-template-columns:1.13fr 1fr;gap:10px}
@@ -213,10 +216,32 @@ html[data-anket-ozet] body>:not(#anketOzet){display:none!important}
       <div class="oz-top">
         <div class="oz-date">2026–2027 Güz &nbsp;·&nbsp; 31 Aralık 2026</div>
         <h1 id="oz-title">Anket sonuçları</h1>
-        <p class="oz-detail">Katılımcı erişimi hazırlanıyor.</p>
+        <div id="oz-values" hidden>
+        <div class="oz-stat"><strong data-result="percent"></strong><span>Memnuniyet<br>oranı</span></div>
+        <div class="oz-track" aria-hidden="true"><i></i><i></i></div>
+        <p class="oz-detail" data-result="detail"></p>
+        </div>
       </div>
-      <div class="oz-main">
-        <p>Lütfen kısa bir süre sonra ankete katıldığınız tarayıcıda bu sayfayı yenileyin. Tarayıcı verilerinizi silmeyin.</p>
+      <div class="oz-main" id="oz-state">
+        <p role="status" aria-live="polite">Katılımınız doğrulanıyor…</p>
+        <button type="button" hidden>Yeniden dene</button>
+      </div>
+      <div class="oz-main" id="oz-content" hidden>
+        <div class="oz-actions">
+          <a target="_blank" rel="noopener noreferrer" aria-label="Raporu görüntüle (PDF, yeni sekme)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.4-7 10-7 10 7 10 7-3.4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+            Raporu görüntüle
+          </a>
+          <a download="Ders_Anketi_Ogrenci_Ozeti.pdf">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            PDF’yi indir
+          </a>
+        </div>
+        <p class="oz-info">Öğrenci özeti &nbsp;·&nbsp; 2 sayfa &nbsp;·&nbsp; 80 KB</p>
+        <div class="oz-note">
+          <p data-result="thank"></p>
+          <div class="oz-sign" data-result="signature"></div>
+        </div>
       </div>
     </div>
   </main>
@@ -1783,9 +1808,89 @@ async function start(resume=null){
     clearTimeout(warn);problem('Anket bağlantısı doğrulanamadı. Sorun sürerse öğretim elemanınıza bildirin.');
  }
 }
+/* Yalnızca sınıf pilotunun sonuç ekranı. Yeni kullanıcı oluşturmaz. */
+function showClassSummary(){
+ const sid='K4_Y27_7LhE6acw6uy1R';
+ const root=document.getElementById('anketOzet');
+ const panel=root.querySelector('#oz-state'), text=panel.querySelector('p'),retry=panel.querySelector('button');
+ const overview=root.querySelector('#oz-values'), details=root.querySelector('#oz-content');
+ const view=details.querySelector('a[target]'), save=details.querySelector('a[download]');
+ const digest='4a4faf9adb5e3c31467a1b8345397007c6d8ff325edc31e08a5e23cf3c707278';
+ const denied='Katılımınız bu tarayıcıda doğrulanamadı. Anketi doldurduğunuz cihazda, aynı tarayıcı ve profili kullanarak bağlantıyı açın. Tarayıcı verilerinizi sildiyseniz öğretim elemanınıza başvurun.';
+ const failed='Rapor şu anda yüklenemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.';
+ let sequence=0,pdfUrl=null,unsubscribe=null,authWatcher=null,timer=null;
+ function reset(message,canRetry=true){
+   sequence++;clearTimeout(timer);unsubscribe?.();unsubscribe=null;authWatcher?.();authWatcher=null;
+   overview.hidden=details.hidden=true;panel.hidden=false;
+   view.removeAttribute('href');save.removeAttribute('href');
+   if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=null;
+   for(const n of root.querySelectorAll('[data-result]'))n.textContent='';
+   text.textContent=message;retry.hidden=!canRetry;
+ }
+ let sdk;
+ async function startReading(){
+   reset('Katılımınız doğrulanıyor…',false);
+   const mine=sequence;
+   const warn=()=>{if(sequence===mine)reset(failed)};
+   timer=setTimeout(warn,16000);
+   try{
+     const [A,F,D]=await (sdk??=Promise.all([
+       import('https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js'),
+       import('https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js'),
+       import('https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js')
+     ]));
+     if(mine!==sequence)return;
+     const appName='MintoOgrenciDers';
+     const app=A.getApps().find(a=>a.name===appName)||A.initializeApp(window.MINTODB,appName);
+     const auth=F.initializeAuth(app,{persistence:F.browserLocalPersistence});
+     await auth.authStateReady();
+     if(mine!==sequence)return;
+     const user=auth.currentUser;
+     if(!user?.isAnonymous){reset(denied);return}
+     const valid=()=>auth.currentUser?.uid===user.uid&&auth.currentUser?.isAnonymous===true;
+     authWatcher=F.onAuthStateChanged(auth,()=>{if(mine===sequence&&!valid())reset(denied)});
+     await user.getIdToken();
+     if(mine!==sequence||!valid())return;
+     const locationRef=D.ref(D.getDatabase(app),'ders5/ogrenciOzeti41/'+sid+'/icerik');
+     const rejected=e=>{
+       if(mine===sequence)reset(/permission.denied/i.test(String(e?.code||e?.message))?denied:failed);
+     };
+     unsubscribe=D.onValue(locationRef,async snap=>{
+       if(sequence!==mine)return;
+       const data=snap.val();
+       if(!data||!valid()){reset(denied);return}
+       try{
+         if(typeof data.pdf!=='string'||data.pdf.length>160000||data.sid!==sid||
+            !Number.isSafeInteger(data.total)||!Number.isSafeInteger(data.positive)||
+            data.total<1||data.positive<0||data.positive>data.total)throw Error();
+         const bytes=Uint8Array.from(atob(data.pdf),c=>c.charCodeAt(0));
+         const check=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+         if(mine!==sequence||!valid())return;
+         if(check!==digest)throw Error();
+         const put=(key,value)=>root.querySelector('[data-result="'+key+'"]').textContent=value;
+         put('percent','%'+(100*data.positive/data.total).toFixed(1).replace('.',','));
+         put('detail',data.detail);put('thank',data.thank);put('signature',data.signature);
+         const bars=overview.querySelectorAll('.oz-track i');
+         bars[0].style.flex=data.positive;bars[1].style.flex=data.total-data.positive;
+         if(pdfUrl)URL.revokeObjectURL(pdfUrl);
+         pdfUrl=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+         view.href=save.href=pdfUrl;
+         clearTimeout(timer);
+         panel.hidden=true;overview.hidden=details.hidden=false;
+       }catch(e){warn()}
+     },rejected);
+   }catch(e){sdk=null;warn()}
+ }
+ retry.addEventListener('click',()=>location.reload());
+ window.addEventListener('pagehide',()=>reset('Katılımınız doğrulanıyor…',false));
+ window.addEventListener('pageshow',event=>{if(event.persisted)startReading()});
+ startReading();
+}
+
 if(isPublishedSurvey){
  const report=document.getElementById('anketOzetView');
  document.body.replaceChildren(report.content.cloneNode(true));
+ showClassSummary();
 }else if(caseMissing||!/^[A-Za-z0-9_-]{20}$/.test(session)){
   $('#examNotice').hidden=true;$('#lobby').hidden=false;
   put('question','Güncel karekodu okutun');
