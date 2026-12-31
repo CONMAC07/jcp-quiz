@@ -155,8 +155,89 @@ textarea,input{scroll-margin-top:145px;scroll-margin-bottom:105px}
 #examNotice label{scroll-margin-top:6em}
 @media(max-width:420px){#examNotice label{font-size:15px}}
 </style>
-<style>body.v4held #status{display:none!important}body.v4held #work,body.v4held #solo,body.v4held nav{opacity:.48;pointer-events:none}body.v4held #p4Banner{font-weight:650}#p4Banner{box-sizing:border-box;border-radius:8px;font-size:16px}#draftAlert:not([hidden]){border-radius:8px}</style></head>
+<style>body.v4held #status{display:none!important}body.v4held #work,body.v4held #solo,body.v4held nav{opacity:.48;pointer-events:none}body.v4held #p4Banner{font-weight:650}#p4Banner{box-sizing:border-box;border-radius:8px;font-size:16px}#draftAlert:not([hidden]){border-radius:8px}</style><!-- 31 Aralık 2026 / yalnızca bu sınıfın ortak sonuç ekranı -->
+<script>
+const isPublishedSurvey = (() => {
+  const query = new URLSearchParams(location.search);
+  const ids = query.getAll('s'), forms = query.getAll('v');
+  return forms.length === 1 && forms[0] === 'ders' &&
+    ids.length === 1 && ids[0] === 'K4_Y27_7LhE6acw6uy1R';
+})();
+if (isPublishedSurvey) {
+  document.documentElement.setAttribute('data-anket-ozet','');
+  document.title = 'Anket sonuçları · Ekonomi ve Finansta Vaka Analizi';
+  document.querySelector('meta[name="theme-color"]').content='#102d43';
+}
+</script>
+<style>
+html[data-anket-ozet],html[data-anket-ozet] body{background:#edf4f5}
+html[data-anket-ozet] body{min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:calc(22px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));color:#142f42}
+html[data-anket-ozet] body>:not(#anketOzet){display:none!important}
+#anketOzet{width:100%;max-width:552px;margin:auto;padding:0;min-width:0;font:normal 1rem/1.47 var(--font);text-align:left}
+#anketOzet .oz-meta{font-size:.8rem;font-weight:650;display:flex;align-items:center;gap:9px;margin:0 3px 14px;color:#385568}
+#anketOzet .oz-meta svg{flex:none}
+#anketOzet .oz-card{background:white;border-radius:20px;box-shadow:0 10px 40px rgba(11,51,68,.08),0 0 0 1px rgba(11,51,68,.08)}
+#anketOzet .oz-top,#anketOzet .oz-main{padding:clamp(19px,5.3vw,32px)}
+#anketOzet .oz-top{border-radius:20px 20px 0 0;background:#102d43;color:#fff}
+#anketOzet .oz-date{font-size:.77rem;letter-spacing:.045em;font-weight:650;color:#a4e5d9}
+#anketOzet h1{font:700 clamp(1.68rem,7vw,2.35rem)/1.15 Georgia,serif;margin:8px 0 19px;letter-spacing:-.035em;color:#fff}
+#anketOzet .oz-stat{padding-top:17px;border-top:1px solid #36556a;display:flex;align-items:center;gap:6px 15px;flex-wrap:wrap}
+#anketOzet .oz-stat strong{font-size:clamp(2.5rem,11vw,3.25rem);color:#95efdc;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+#anketOzet .oz-stat span{font-size:.95rem;line-height:1.22;font-weight:600}
+#anketOzet .oz-track{display:flex;gap:3px;margin:17px 0 10px;overflow:hidden;border-radius:5px}
+#anketOzet .oz-track i{flex:26;height:8px;background:#83decd}
+#anketOzet .oz-track i+i{flex:1;background:#b4c6d1}
+#anketOzet .oz-detail{color:#e0edf2;font-size:.88rem;line-height:1.45}
+#anketOzet .oz-actions{display:grid;grid-template-columns:1.13fr 1fr;gap:10px}
+#anketOzet .oz-actions a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:51px;padding:12px 9px;border:1px solid #00695f;border-radius:11px;background:#00695f;color:#fff;text-decoration:none;line-height:1.23;font-size:.92rem;font-weight:700;text-align:center}
+#anketOzet .oz-actions a[download]{background:#f5fbfa;color:#006057}
+#anketOzet .oz-actions a:hover{filter:brightness(.92)}
+#anketOzet .oz-actions a:focus-visible{outline:3px solid #ce7526;outline-offset:3px}
+#anketOzet .oz-actions svg{flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+#anketOzet .oz-info{text-align:center;color:#526979;font-size:.79rem;margin-top:9px}
+#anketOzet .oz-note{border-top:1px solid #d8e5e9;margin-top:19px;padding-top:19px;font-size:.95rem;color:#274556;line-height:1.55}
+#anketOzet .oz-note p{margin:0}
+#anketOzet .oz-sign{font-weight:700;font-size:.86rem;color:#075e58;margin-top:12px}
+@media(max-width:480px){#anketOzet .oz-actions{grid-template-columns:1fr}#anketOzet .oz-actions a{font-size:1rem}}
+@media(max-width:355px){#anketOzet .oz-meta{font-size:.72rem}#anketOzet .oz-stat{column-gap:10px}#anketOzet .oz-stat span{font-size:.82rem}}
+</style>
+</head>
 <body>
+<template id="anketOzetView">
+  <main id="anketOzet" aria-labelledby="oz-title">
+    <div class="oz-meta">
+      <svg width="24" height="21" viewBox="0 0 24 21" aria-hidden="true"><path fill="#00695f" d="M1 11h5v9H1z"/><path fill="#42bca4" d="M9 6h5v14H9z"/><path fill="#eab655" d="M17 1h5v19h-5z"/></svg>
+      Ekonomi ve Finansta Vaka Analizi
+    </div>
+    <div class="oz-card">
+      <div class="oz-top">
+        <div class="oz-date">2026–2027 Güz &nbsp;·&nbsp; 31 Aralık 2026</div>
+        <h1 id="oz-title">Anket sonuçları</h1>
+        <div class="oz-stat"><strong>%96,3</strong><span>Memnuniyet<br>oranı</span></div>
+        <div class="oz-track" aria-hidden="true"><i></i><i></i></div>
+        <p class="oz-detail">27 katılımcıdan 26’sı dersten memnun kaldı. Bir kişi değerlendirme yapamadı.</p>
+      </div>
+      <div class="oz-main">
+        <div class="oz-actions">
+          <a href="./Ders_Anketi_2026_Ogrenci_Ozeti.pdf" target="_blank" rel="noopener noreferrer" aria-label="Raporu görüntüle (PDF, yeni sekme)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.4-7 10-7 10 7 10 7-3.4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+            Raporu görüntüle
+          </a>
+          <a href="./Ders_Anketi_2026_Ogrenci_Ozeti.pdf" download="Ders_Anketi_2026_Ogrenci_Ozeti.pdf">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            PDF’yi indir
+          </a>
+        </div>
+        <p class="oz-info">Öğrenci özeti &nbsp;·&nbsp; 2 sayfa &nbsp;·&nbsp; 80 KB</p>
+        <div class="oz-note">
+          <p>Dersimizden bu kadar memnun kalmanız beni çok mutlu etti. Dönem boyunca sorularınızla ve farklı bakış açılarınızla vaka tartışmalarını zenginleştirdiniz. Katılımınız ve değerli katkılarınız için her birinize teşekkür ederim.</p>
+          <div class="oz-sign">Dr. Öğr. Üyesi Hakan Kırbaş</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</template>
+
 <header>
 <div style="font-size:12px;letter-spacing:.08em;color:#c8eff0;margin-bottom:4px">DERS ANKETİ · V4.1</div><div class="t" id="title">Ders Değerlendirme ve Öneri Anketi</div>
   <div class="s">Ekonomi ve Finansta Vaka Analizi</div>
@@ -1187,15 +1268,15 @@ document.getElementById('draftRetry').onclick=()=>{
  if(!online||pending||tabEnded||frozen||staleDraft||!draftReady)return;
  clearTimeout(saveT);persist(true,true);
 };
-addEventListener('storage',e=>{
+if(!isPublishedSurvey)addEventListener('storage',e=>{
  if(!localOK||!KEY||tabEnded||finalized||!draftReady||(e.key!==KEY&&e.key!==null))return;
  if(localChanged())markStale();
 });
-addEventListener('pagehide',()=>{
+if(!isPublishedSurvey)addEventListener('pagehide',()=>{
  clearTimeout(saveT);persist();tabEnded=true;releaseTab?.();releaseTab=null
 });
-addEventListener('pageshow',e=>{if(e.persisted&&tabEnded)location.reload()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()});
+if(!isPublishedSurvey)addEventListener('pageshow',e=>{if(e.persisted&&tabEnded)location.reload()});
+if(!isPublishedSurvey)document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()});
 const $ = s => document.querySelector(s);
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); }
 function grow(el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; }
@@ -1542,7 +1623,7 @@ $('#soloRetry').onclick=()=>{
   expired=false;chosen=null;rememberChoice();updateChoice();
  }
 };
-setInterval(()=>{if(lastFlow==='solo')updateChoice()},200);
+if(!isPublishedSurvey)setInterval(()=>{if(lastFlow==='solo')updateChoice()},200);
 function syncFlow(){
  if(window.p4Ended||tabEnded||!remote||!reportReady||finalized)return;
  if(!examClock.ready()){put('wait','Anket saati doğrulanıyor.');return}
@@ -1584,7 +1665,7 @@ function syncFlow(){
  }
  MintoFocus.sync();
 }
-setInterval(syncFlow,500);
+if(!isPublishedSurvey)setInterval(syncFlow,500);
 let acceptPerson;
 const waitText='Öğretim elemanınız teslimi açtığında bu sayfa kendiliğinden güncellenecek.';
 $('#retry').onclick=()=>location.reload();
@@ -1642,7 +1723,7 @@ async function submitReport(){
   refresh();syncFlow();MintoFocus.sync();
  }
 }
-window.addEventListener('beforeunload',e=>{if(pending||workingChoice){e.preventDefault();e.returnValue=''}});
+if(!isPublishedSurvey)window.addEventListener('beforeunload',e=>{if(pending||workingChoice){e.preventDefault();e.returnValue=''}});
 async function start(resume=null){
  if(!examNotice?.read||!examNotice.rules)return;
  populate();
@@ -1718,7 +1799,10 @@ async function start(resume=null){
     clearTimeout(warn);problem('Anket bağlantısı doğrulanamadı. Sorun sürerse öğretim elemanınıza bildirin.');
  }
 }
-if(caseMissing||!/^[A-Za-z0-9_-]{20}$/.test(session)){
+if(isPublishedSurvey){
+ const report=document.getElementById('anketOzetView');
+ document.body.replaceChildren(report.content.cloneNode(true));
+}else if(caseMissing||!/^[A-Za-z0-9_-]{20}$/.test(session)){
   $('#examNotice').hidden=true;$('#lobby').hidden=false;
   put('question','Güncel karekodu okutun');
   put('wait','Ankete katılmak için öğretim elemanınızın gösterdiği QR kodunu telefonunuzla okutun.');
@@ -1741,7 +1825,7 @@ function openSurvey(confirmed,resume=null){
 </script>
 <script>
 'use strict';
-const pv=(()=>{
+const pv=!isPublishedSurvey&&(()=>{
  const banner=document.createElement('div');
  banner.id='p4Banner';banner.setAttribute('aria-live','polite');banner.hidden=true;banner.setAttribute('role','status');
  banner.style.cssText='margin:12px auto;padding:14px 18px;max-width:45rem;background:#fff3dd;color:#713500;border-left:5px solid #bd680e;line-height:1.45';
@@ -1813,7 +1897,7 @@ const pv=(()=>{
  return {focus,start,stop,held:()=>rendered};
 })();
 
-const MintoFocus=(()=>{
+const MintoFocus=!isPublishedSurvey&&(()=>{
  let blurred=false,blocked=false,wasEditing=false,knownHeight=0,knownWidth=0,previous='';
  const cover=document.querySelector('#cover'),work=document.querySelector('#work');
  const mobile=/Android/i.test(navigator.userAgent);
